@@ -10,7 +10,7 @@ Pengembang: **Yardan Raditya Laksana** (individu) · Versi dokumen: 8 Desember 2
 | Repository Git | https://github.com/yardann09/nggunung-v2 (branch yang dinilai: `main`) |
 | Akun demo | Admin `admin@demo.test` / `Admin#2026` · Staff `staff@demo.test` / `Staff#2026` · User `user@demo.test` / `User#2026` |
 
-### Catatan untuk penilai
+### Catatan
 
 - Web berjalan **24 jam**. Hanya dua tindakan Staff, yaitu **catat pengambilan** dan **terima pengembalian**, yang aktif
   pada **jam operasional 08.00–17.00 WIB** (aturan bisnis, lihat bagian 3.1). Di luar jam itu tombolnya nonaktif dan
@@ -55,7 +55,7 @@ Alur utama: **cari perlengkapan → pilih tanggal → lihat stok → pesan → b
 | Guest | Melihat pilihan dan cara sewa | Beranda, katalog, detail produk, artikel panduan, aturan sewa, cek booking, login, daftar |
 | User | Menyewa dan memantau pesanan | Semua hak Guest, checkout, pembayaran simulasi, riwayat sewa, profil, pengajuan pembatalan |
 | Staff | Memproses operasional harian | Serah-terima pengambilan dan pengembalian, perawatan alat, penggantian unit, peninjauan pembatalan, inventaris, kategori, artikel |
-| Admin | Mengelola usaha dan laporan | Semua hak Staff, dashboard laporan, kelola akun User/Staff/Admin, catatan tindakan petugas (audit) |
+| Admin | Mengelola usaha dan laporan | Semua hak Staff, dashboard usaha, kelola akun User/Staff/Admin, hapus permanen artikel dan kategori, catatan tindakan petugas (audit) |
 
 Prinsip akses *deny by default*: setiap endpoint memeriksa login dan peran di server, bukan hanya menyembunyikan tombol.
 
@@ -92,6 +92,7 @@ Riwayat pengerjaan per fase (Fase 2 sampai 7B-6.16) tercatat di `docs/riwayat-fa
 | Pengembalian | Seluruh unit satu booking dikembalikan sekaligus pada hari terakhir |
 | Rusak/hilang | Unit rusak masuk perawatan; unit hilang wajib diganti dan perawatannya baru bisa ditutup setelah pengganti diterima |
 | Pembatalan | User mengajukan dari booking `confirmed` → `cancellation_pending`; hanya Staff/Admin yang memutuskan |
+| Penghapusan data | Data yang punya riwayat transaksi (produk, akun, booking) tidak dihapus permanen: produk diarsipkan, akun dinonaktifkan, booking dibatalkan. Admin dapat menghapus permanen artikel draf/arsip dan kategori yang tidak dipakai produk |
 | Denda dan deposit | Belum berlaku (rencana P2) |
 
 ### 3.2 Alur end-to-end
@@ -133,6 +134,22 @@ flowchart TD
     V -- Tidak --> X[Staff memeriksa kelayakan<br/>dan menyelesaikan perawatan]
     X --> Y([Unit tersedia untuk disewa])
 ```
+
+### 3.3 Pengelolaan data (CRUD)
+
+| Data | Create | Read | Update | Delete |
+|---|---|---|---|---|
+| Produk dan paket (Staff/Admin) | Tambah alat atau paket beserta komponen | Katalog, detail produk, daftar inventaris | Nama, harga, stok, komponen, status | **Arsip** (soft delete). Ditolak bila masih ada booking aktif atau masih menjadi komponen paket aktif |
+| Kategori (Staff/Admin) | Tambah kategori | Daftar kategori dan filter katalog | Nama, deskripsi, aktif/nonaktif | **Nonaktif** (Staff/Admin) atau **hapus permanen** (khusus Admin, hanya bila tidak dipakai produk mana pun) |
+| Artikel (Staff/Admin) | Tulis artikel draf/terbit | Halaman artikel publik dan kelola artikel | Ubah isi dan status | **Arsip** (Staff/Admin) atau **hapus permanen** (khusus Admin, hanya artikel draf/arsip) |
+| Akun (Admin) | Pendaftaran User, Admin membuat akun Staff | Kelola akun | Ubah peran | **Nonaktif** (soft delete) |
+| Booking (User/Staff) | Checkout | Pesanan, riwayat, status, cek booking | Pembayaran, pengambilan, pengembalian | **Batal** lewat alur pembatalan dan refund |
+| Profil (User) | Saat mendaftar | Halaman profil | Nama, email, telepon, kata sandi | — |
+
+Hapus permanen dibatasi pada data yang tidak dirujuk transaksi. Data yang dipakai riwayat booking atau audit memakai
+soft delete agar laporan dan jejak transaksi lama tetap utuh; foreign key `ON DELETE RESTRICT` juga menolak penghapusan
+yang merusak relasi. Setiap penghapusan permanen wajib dicentang konfirmasinya, dilindungi CSRF, berjalan dalam transaksi,
+dan tercatat di catatan tindakan petugas lengkap dengan nama data yang dihapus.
 
 ## 4. Diagram
 
@@ -419,7 +436,7 @@ diuji sendiri oleh pengembang.
 | Tahap | Alat AI | Bentuk bantuan |
 |---|---|---|
 | Fase 2 – 7B-6.16 (pengembangan) | ChatGPT (OpenAI), diarahkan oleh `AGENTS.md` dan panduan gaya `docs/ai/antislop.md` | Membantu menulis kode per fase sesuai `ANALISIS_KEBUTUHAN.md` dan `DESIGN.md`, dengan aturan: tidak membuat data/klaim fiktif dan tidak mengklaim PASS sebelum diuji |
-| Finalisasi UAS (7–8 Desember 2026) | Claude (Anthropic) | Audit terhadap kriteria UAS, perbaikan bug migrasi MariaDB, fitur yang belum lengkap (profil, kontak, audit gabungan, grafik periode), pengolahan foto produk, smoke test otomatis, persiapan deployment, dan penyusunan dokumentasi |
+| Finalisasi UAS (7–8 Desember 2026) | Claude (Anthropic) | Audit terhadap kriteria UAS, perbaikan bug migrasi MariaDB, fitur yang belum lengkap (profil, kontak, audit gabungan, grafik periode), pengolahan foto produk, smoke test otomatis, persiapan deployment, fitur hapus permanen artikel dan kategori, dan penyusunan dokumentasi |
 
 Batasan yang diterapkan pada AI: foto produk diberi label "foto contoh produk sejenis", kredit foto berlisensi CC
 dicantumkan, angka di dashboard dan "hemat" paket dihitung dari database, dan setiap butir uji hanya ditandai PASS setelah
@@ -462,6 +479,7 @@ dijalankan (hasilnya di `docs/CATATAN_FINAL_UAS.md`).
 | Smoke test HTTP otomatis (server PHP + curl) | 34/34 dan 34/34 PASS: login dan role guard, CSRF, checkout dan kode booking, stok melebihi batas ditolak, kedaluwarsa, pembayaran, pembatalan, pengambilan/pengembalian, unit hilang, penggantian, profil, akun, audit |
 | Pemindaian 56 halaman (Playwright, desktop 1440 px dan HP 390 px, tema terang dan gelap) | Tanpa error JavaScript dan tanpa layout melebar |
 | Kompatibilitas database | Skema dan file export diuji impor ke MariaDB 10.11 (setara hosting) |
+| Fitur hapus permanen (8 Des 2026) | Kontrak `tests/hapus-permanen-unit.php` 12/12 PASS; uji HTTP 18/18 PASS (hanya Admin, CSRF, wajib konfirmasi, artikel terbit dan kategori berisi produk ditolak, tercatat di audit); dicek manual di XAMPP dan web live |
 
 Rincian langkah dan bukti setiap butir ada di `docs/CATATAN_FINAL_UAS.md` bagian 5 dan 6.
 
