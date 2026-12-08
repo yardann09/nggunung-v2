@@ -1,0 +1,40 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli')exit(1);
+$root=dirname(__DIR__);
+require_once $root.'/app/Models/ArticleManager.php';
+use App\Models\ArticleManager as M;
+$pass=0;$fail=0;
+function check5c(bool $yes,string $label):void{global $pass,$fail;echo ($yes?'PASS':'FAIL').': '.$label."\n";$yes?$pass++:$fail++;}
+function invalid5c(array $a):bool{try{M::validate($a);return false;}catch(InvalidArgumentException){return true;}}
+$base=['title'=>'Panduan menyimpan perlengkapan','slug'=>'panduan-menyimpan-perlengkapan','excerpt'=>'Ringkasan contoh','body'=>str_repeat('Simpan perlengkapan dalam keadaan kering. ',3),'status'=>'draft'];
+check5c(M::validate($base)['status']==='draft','Artikel valid menjadi draf');
+check5c(M::validate($base+[])['slug']===$base['slug'],'Slug valid dipertahankan');
+check5c(invalid5c(array_replace($base,['title'=>'Ab'])),'Judul terlalu pendek ditolak');
+check5c(invalid5c(array_replace($base,['slug'=>'INVALID Slug'])),'Slug dengan karakter tidak aman ditolak');
+check5c(invalid5c(array_replace($base,['slug'=>'foo--bar'])),'Slug dengan tanda hubung ganda ditolak');
+check5c(invalid5c(array_replace($base,['body'=>'Singkat'])),'Isi terlalu pendek ditolak');
+check5c(invalid5c(array_replace($base,['status'=>'admin'])),'Status di luar allowlist ditolak');
+check5c(invalid5c(array_replace($base,['excerpt'=>str_repeat('a',501)])),'Ringkasan terlalu panjang ditolak');
+check5c(M::validate(array_replace($base,['status'=>'published']))['status']==='published','Status terbit diperbolehkan');
+$ctl=(string)file_get_contents($root.'/app/Controllers/ArticleManagementController.php');
+$routes=(string)file_get_contents($root.'/public/index.php');
+$layout=(string)file_get_contents($root.'/resources/views/layouts/public.php');
+$view=(string)file_get_contents($root.'/resources/views/staff/article-manager.php');
+$editor=(string)file_get_contents($root.'/resources/views/staff/article-editor.php');
+$model=(string)file_get_contents($root.'/app/Models/ArticleManager.php');
+check5c(substr_count($ctl,"Guards::requireRole('staff','admin')")===1,'Role guard Staff/Admin pada controller');
+check5c(substr_count($ctl,'Csrf::requireValid()')===2,'Kedua POST wajib CSRF');
+check5c(str_contains($ctl,"'confirm_archive'")&&str_contains($view,'confirm_archive'),'Konfirmasi arsip divalidasi server');
+check5c(str_contains($model,'beginTransaction()')&&str_contains($model,'rollBack()'),'Simpan artikel atomik');
+check5c(str_contains($model,"status='archived'")&&str_contains($model,'published_at=NULL'),'Arsip tidak dihapus permanen dan tidak tampil publik');
+check5c(str_contains($model,'PDO::')&&str_contains($model,'prepare('),'Query parameterized');
+check5c(str_contains($view,"e($".'row[\'title\'])')&&str_contains($editor,'e($article'),'Output artikel di-escape');
+check5c(!str_contains($view,'onsubmit=')&&!str_contains($editor,'onsubmit='),'Form tanpa inline JavaScript (sesuai CSP)');
+check5c(str_contains($layout,'assets/css/phase5c-articles.css'),'Stylesheet ditautkan');
+foreach(['artikel-kelola','artikel-form','artikel-simpan','artikel-arsip'] as $route)check5c(substr_count($routes,"'".$route."'")===1,'Route '.$route.' tunggal');
+check5c(str_contains((string)file_get_contents($root.'/resources/views/staff/staff.php'),"url('pembatalan-antrean')"),'Sidebar Staff memuat antrean pembatalan');
+check5c(str_contains((string)file_get_contents($root.'/resources/views/admin/admin.php'),"url('pembatalan-antrean')"),'Sidebar Admin memuat antrean pembatalan');
+check5c(str_contains((string)file_get_contents($root.'/resources/views/staff/staff.php'),"url('artikel-kelola')"),'Sidebar Staff memuat kelola artikel');
+check5c(str_contains((string)file_get_contents($root.'/resources/views/admin/admin.php'),"url('artikel-kelola')"),'Sidebar Admin memuat kelola artikel');
+echo "\nRingkasan: PASS=$pass FAIL=$fail\n";exit($fail?1:0);
