@@ -6,7 +6,7 @@ Pengembang: **Yardan Raditya Laksana** (individu) · Versi dokumen: 8 Desember 2
 
 | | |
 |---|---|
-| URL Web Live | http://nggunung.infinityfreeapp.com (otomatis diarahkan ke `/public/`) |
+| URL Web Live | https://nggunung.infinityfreeapp.com (otomatis diarahkan ke `/public/`) |
 | Repository Git | https://github.com/yardann09/nggunung-v2 (branch yang dinilai: `main`) |
 | Akun demo | Admin `admin@demo.test` / `Admin#2026` · Staff `staff@demo.test` / `Staff#2026` · User `user@demo.test` / `User#2026` |
 
@@ -480,7 +480,7 @@ situs statis, sedangkan aplikasi ini membutuhkan PHP dan MySQL.
    (`ZipArchive`) yang menghapus dirinya sendiri setelah selesai.
 6. **Buat** `htdocs/config/database.local.php` berisi host (`sql103.infinityfree.com`), nama database
    (`if0_43641038_nggunung_v2`), username, dan password dari panel hosting (contoh di `config/database.local.example.php`).
-7. Buka http://nggunung.infinityfreeapp.com. `.htaccess` root (dengan `index.html` sebagai cadangan) mengarahkan alamat
+7. Buka https://nggunung.infinityfreeapp.com. `.htaccess` root (dengan `index.html` sebagai cadangan) mengarahkan alamat
    utama ke `public/` dan menolak akses ke folder lain (`app/`, `config/`, `database/`).
 8. **Verifikasi**: login ketiga akun demo, buka katalog, dan cek halaman Staff/Admin.
 
@@ -494,10 +494,47 @@ Kendala yang ditemui saat deploy dan penyelesaiannya:
 
 ## 12. Keterbatasan dan pengembangan lanjutan
 
-- Pembayaran masih simulasi; integrasi payment gateway butuh analisis keamanan tersendiri.
-- Denda keterlambatan dan deposit belum berlaku (dirancang untuk P2).
-- Foto produk adalah foto contoh, belum foto inventaris sendiri.
-- Kontak usaha masih kontak demo proyek.
-- Hosting gratis memiliki batas sumber daya. Pembatalan booking kedaluwarsa juga dijalankan saat katalog dibuka (lazy sweep),
-  sehingga tetap berjalan walau tidak ada tugas terjadwal (cron).
-- Rencana P2: ekspor laporan CSV, notifikasi email, kalender ketersediaan yang lebih kaya.
+Bagian ini mencatat keterbatasan yang **sudah disadari** pada versi UAS beserta rencana perbaikannya. Keterbatasan ini
+sengaja tidak dikerjakan menjelang pengumpulan agar aplikasi yang sudah lolos 16/16 uji tetap stabil.
+
+### 12.1 Keterbatasan fitur dan proses bisnis
+
+| Keterbatasan | Dampak | Rencana |
+|---|---|---|
+| Satu booking hanya untuk **satu jenis alat atau satu paket** (keputusan desain versi pertama) | Menyewa beberapa jenis alat harus lewat paket camping atau beberapa kali checkout | Keranjang sewa multi-alat (lihat 12.3) |
+| Pembayaran masih **simulasi** | Tidak ada uang yang diproses | Integrasi payment gateway setelah analisis keamanan tersendiri |
+| Belum ada **tabel `payments`** terpisah; waktu bayar tercatat di `booking_events` | Satu booking belum bisa punya beberapa transaksi (bayar, refund, denda) dengan metode dan nomor referensi | Tabel `payments` (jenis, metode, nominal, `paid_at`, referensi) |
+| Pembayaran hanya bisa dilakukan akun User | Staff belum bisa mencatat pembayaran tunai penyewa yang datang langsung | Fitur Staff "catat pembayaran tunai" yang memakai tabel `payments` |
+| Belum ada pilihan metode bayar dan bukti bayar yang bisa diunduh | Penyewa hanya melihat status di halaman pesanan | Pilihan metode (transfer/QRIS/tunai) dan kwitansi PDF |
+| Denda keterlambatan dan deposit belum berlaku | Keterlambatan hanya tercatat, belum dikenai biaya | Aturan denda dan deposit (P2) |
+| Foto produk adalah foto contoh, kontak usaha masih kontak demo | Belum mencerminkan inventaris dan usaha sungguhan | Foto inventaris sendiri dan kontak asli |
+
+### 12.2 Keterbatasan teknis
+
+| Keterbatasan | Dampak | Rencana |
+|---|---|---|
+| Situs sudah bisa dibuka lewat **https**, tetapi alamat **http** belum dialihkan otomatis ke https | Pengunjung yang mengetik http masih mengirim data login tanpa enkripsi | Pengalihan permanen http → https dan cookie `secure` |
+| 29 file CSS dimuat terpisah dan dinamai sesuai fase pengerjaan (mis. `phase7b42-detail.css`) | Halaman lebih lambat di hosting gratis; nama file tidak menjelaskan isinya | Gabungkan menjadi 1–2 file dan beri nama sesuai fungsi (`catalog.css`, `auth.css`, …) |
+| Beberapa model menulis logika dalam baris yang sangat panjang (`InventoryManager`, `MaintenanceManager`, `CancellationWorkflow`) | Logika benar dan teruji, tetapi sulit dibaca | Pecah menjadi method kecil dengan nama yang menjelaskan tujuannya |
+| Urutan migrasi tidak linear (002 usang, digantikan 005) | Instalasi baru harus mengikuti `database/README.md` | Satu file skema konsolidasi untuk instalasi baru |
+| Belum ada CI | Tes dijalankan manual | GitHub Actions menjalankan tes unit/kontrak setiap push |
+| Hosting gratis punya batas sumber daya dan kadang lambat di kunjungan pertama | Foto bisa muncul terlambat | Optimasi aset (di atas) atau hosting berbayar. Pembatalan booking kedaluwarsa tetap berjalan tanpa cron karena dijalankan saat katalog dibuka (lazy sweep) |
+
+### 12.3 Rancangan keranjang sewa (saran pengembangan)
+
+Saran dari pengguna uji: barang yang dipilih dimasukkan ke **keranjang** terlebih dahulu, bisa dihapus bila tidak jadi,
+lalu dipesan sekaligus. Rancangan untuk versi berikutnya:
+
+1. **Tabel baru:** `carts` (milik User, tanggal mulai dan selesai) dan `cart_items` (produk, jumlah). Booking diperluas
+   menjadi `bookings` (kepala pesanan) + `booking_items` (rincian alat/paket per baris).
+2. **Keranjang tidak menahan stok.** Pengguna bebas menambah, mengubah jumlah, atau menghapus barang. Ketersediaan
+   setiap barang ditampilkan untuk tanggal yang dipilih.
+3. **Checkout dalam satu transaksi:** semua inventaris terkait dikunci (`FOR UPDATE`) dengan urutan id tetap agar tidak
+   terjadi deadlock, stok setiap barang divalidasi ulang, lalu satu booking dengan banyak `booking_items` dan alokasinya
+   dibuat sekaligus. Bila satu barang tidak tersedia, seluruh checkout dibatalkan dan pengguna diminta menyesuaikan
+   keranjang.
+4. **Penyesuaian operasional:** pengambilan dan pengembalian tetap sekaligus per booking, tetapi catatan rusak/hilang,
+   perawatan, dan refund dihitung per baris `booking_items`.
+5. **Pengujian ulang** seluruh checklist QA, terutama anti-overselling dengan banyak barang dan dua pengguna bersamaan.
+
+Rencana lain (P2): ekspor laporan CSV, notifikasi email, dan kalender ketersediaan yang lebih kaya.
