@@ -1,0 +1,5 @@
+Options -Indexes
+RewriteEngine On
+# Alamat root (mis. https://nggunung.infinityfreeapp.com/) diarahkan ke aplikasi di public/
+RewriteRule ^$ public/ [R=302,L]
+RewriteRule !^public(?:/|$) - [F,L]

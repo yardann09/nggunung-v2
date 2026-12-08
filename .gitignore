@@ -1,0 +1,6 @@
+config/database.local.php
+node_modules/
+*.log
+*.zip
+.DS_Store
+Thumbs.db
