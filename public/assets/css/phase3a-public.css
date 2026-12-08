@@ -1,0 +1,10 @@
+/* Nggunung.id V2 — Fase 3A: additive styles, does not replace auth styling. */
+.product-detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:18px}
+.detail-art{background:var(--soft);border:1px solid var(--border);border-radius:12px;min-height:360px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:24px}
+.detail-info h1{font-size:clamp(2rem,4vw,3rem);margin:12px 0}.detail-info>p{margin-block:12px}.detail-price{border-block:1px solid var(--border);padding:14px 0}.detail-price strong{font-size:1.4rem;color:var(--text)}
+.detail-search{border:1px solid var(--border);background:var(--surface);padding:18px;border-radius:12px;margin:18px 0;display:grid;gap:14px}
+.detail-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.detail-fields>div:last-child{grid-column:1/-1}.detail-search .primary{width:100%}
+.detail-summary{background:var(--soft);border:1px solid var(--border);padding:18px;border-radius:12px}.detail-summary h2{font:600 1.15rem/1.4 'DM Sans',Arial,sans-serif}.detail-summary p{margin-top:8px}.detail-disabled{margin-block:18px;max-width:100%;font-size:.9rem}
+.article-index{display:grid;gap:0;margin:30px 0}.article-item{padding:24px 0;border-top:1px solid var(--border)}.article-item h2{margin:8px 0;font-size:clamp(1.45rem,3vw,2rem)}.article-item p{color:var(--muted);margin-bottom:8px}.article-item a:not(.accent-link){text-decoration:none}.article-item a:hover{text-decoration:underline;text-underline-offset:5px}
+.article-reader h1{font-size:clamp(2rem,4vw,3.2rem);margin:12px 0}.article-reader .article-lead{font-size:1.13rem;line-height:1.7}.article-body{border-top:1px solid var(--border);padding-top:16px;margin:24px 0 32px;max-width:680px}.article-body p{line-height:1.85;margin-block:16px;overflow-wrap:anywhere}
+@media(max-width:768px){.product-detail-grid{grid-template-columns:1fr}.detail-art{min-height:220px}.detail-fields{grid-template-columns:1fr}.detail-fields>div:last-child{grid-column:auto}}

@@ -1,0 +1,26 @@
+/* Checkout Fase 4A — menggunakan token dua tema yang telah ada. */
+.checkout-page{padding-block:clamp(24px,5vw,64px)}
+.checkout-heading{max-width:800px;margin:24px 0 32px}
+.checkout-heading h1{font-family:'Lora',Georgia,serif;font-size:clamp(2rem,4vw,3.4rem);line-height:1.16;margin:.4rem 0 1rem}
+.checkout-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(290px,.8fr);align-items:start;gap:clamp(16px,3vw,40px)}
+.checkout-form-panel,.checkout-summary-panel,.checkout-receipt{min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:clamp(18px,3vw,30px)}
+.checkout-form-panel h2,.checkout-summary-panel h2{font-family:'Lora',Georgia,serif;font-size:clamp(1.4rem,2.2vw,1.85rem);margin:0 0 8px}
+.checkout-field{margin-top:18px;display:grid;gap:6px;max-width:530px}
+.checkout-field label{font-weight:600}
+.checkout-field input{width:100%;min-height:48px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px 12px;font:inherit}
+.checkout-field input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.checkout-submit{width:100%;max-width:530px;margin-top:24px;min-height:48px}
+.checkout-submit[disabled]{cursor:not-allowed;opacity:.55}
+.checkout-error{margin:16px 0;border-left:4px solid var(--danger)}
+.checkout-facts{margin:16px 0 22px}
+.checkout-facts>div{display:flex;gap:16px;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--border);padding:12px 0}
+.checkout-facts dt{color:var(--muted)}
+.checkout-facts dd{margin:0;text-align:right;font-weight:600}
+.checkout-grand{border-top:2px solid var(--text);padding:20px 0;display:flex;gap:12px;align-items:baseline;justify-content:space-between}
+.checkout-grand strong{font-family:'Lora',Georgia,serif;font-size:1.5rem}
+.checkout-code{font-size:clamp(1.35rem,3vw,2rem);font-weight:700;letter-spacing:.02em;overflow-wrap:anywhere}
+.checkout-receipt{max-width:780px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:25px 0}
+.checkout-receipt p{margin:4px 0 0}
+@media(max-width:800px){.checkout-layout{grid-template-columns:1fr}.checkout-receipt{grid-template-columns:1fr}}
+@media(max-width:400px){.checkout-form-panel,.checkout-summary-panel{padding:16px}.checkout-facts>div{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.checkout-submit{transition:none}}

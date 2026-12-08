@@ -1,0 +1,54 @@
+/* Fase 7B-6.12: public header color and brand contrast correction.
+ * Loaded last to override legacy immersive-home/catalog/user header treatments.
+ * Workspace intentionally excluded. No page, drawer, or hero background changes. */
+html[data-theme="light"] body:not(.is-f7w) .site-header,
+html:not([data-theme="dark"]) body:not(.is-f7w) .site-header {
+  background: #f6f4ea !important;
+  color: #163c31 !important;
+  border-bottom-color: #d7ded4 !important;
+}
+html[data-theme="dark"] body:not(.is-f7w) .site-header {
+  background: #17251f !important;
+  color: #f2f0e6 !important;
+  border-bottom-color: #34483d !important;
+}
+/* The old hero/catalog CSS assigned pale colors directly to the logo and its
+ * tagline. Match their color to the CURRENT header rather than the hero. */
+html[data-theme="light"] body:not(.is-f7w) .site-header .wordmark,
+html[data-theme="light"] body:not(.is-f7w) .site-header .f7-brand-mark,
+html[data-theme="light"] body:not(.is-f7w) .site-header .f7-brand-copy strong,
+html:not([data-theme="dark"]) body:not(.is-f7w) .site-header .wordmark,
+html:not([data-theme="dark"]) body:not(.is-f7w) .site-header .f7-brand-mark,
+html:not([data-theme="dark"]) body:not(.is-f7w) .site-header .f7-brand-copy strong { color: #163c31 !important; }
+html[data-theme="light"] body:not(.is-f7w) .site-header .f7-brand-copy small,
+html:not([data-theme="dark"]) body:not(.is-f7w) .site-header .f7-brand-copy small { color: #526458 !important; }
+html[data-theme="dark"] body:not(.is-f7w) .site-header .wordmark,
+html[data-theme="dark"] body:not(.is-f7w) .site-header .f7-brand-mark,
+html[data-theme="dark"] body:not(.is-f7w) .site-header .f7-brand-copy strong { color: #f2f0e6 !important; }
+html[data-theme="dark"] body:not(.is-f7w) .site-header .f7-brand-copy small { color: #b6c2b8 !important; }
+/* Keep desktop public navigation in the same readable palette, including the
+ * Home active tab previously given a pale-on-cream background. */
+@media (min-width: 981px) {
+  html[data-theme="light"] body:not(.is-f7w) .site-header #main-nav > a,
+  html:not([data-theme="dark"]) body:not(.is-f7w) .site-header #main-nav > a { color: #163c31 !important; }
+  html[data-theme="dark"] body:not(.is-f7w) .site-header #main-nav > a { color: #f2f0e6 !important; }
+  html[data-theme="light"] body:not(.is-f7w) .site-header #main-nav > a:hover,
+  html[data-theme="light"] body:not(.is-f7w) .site-header #main-nav > a[aria-current="page"],
+  html:not([data-theme="dark"]) body:not(.is-f7w) .site-header #main-nav > a:hover,
+  html:not([data-theme="dark"]) body:not(.is-f7w) .site-header #main-nav > a[aria-current="page"] { background: #e7ece3 !important; }
+  html[data-theme="dark"] body:not(.is-f7w) .site-header #main-nav > a:hover,
+  html[data-theme="dark"] body:not(.is-f7w) .site-header #main-nav > a[aria-current="page"] { background: #203b30 !important; }
+  body:not(.is-f7w) .site-header #main-nav > a::after { display: none; }
+}
+/* The Home stylesheet also hardcodes a light icon on the theme button. */
+html[data-theme="light"] body:not(.is-f7w) .site-header .theme-toggle,
+html:not([data-theme="dark"]) body:not(.is-f7w) .site-header .theme-toggle {
+  color: #163c31 !important; border-color: #849d90 !important; background: transparent;
+}
+html[data-theme="light"] body:not(.is-f7w) .site-header .theme-toggle::before,
+html:not([data-theme="dark"]) body:not(.is-f7w) .site-header .theme-toggle::before { color: #163c31 !important; }
+html[data-theme="dark"] body:not(.is-f7w) .site-header .theme-toggle {
+  color: #f2f0e6 !important; border-color: #8da99c !important; background: transparent;
+}
+html[data-theme="dark"] body:not(.is-f7w) .site-header .theme-toggle::before { color: #f2f0e6 !important; }
+/* No alterations to drawer: it intentionally remains forest green. */

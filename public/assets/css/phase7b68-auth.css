@@ -1,0 +1,35 @@
+/* Fase 7B-6.8. Scoped to auth pages; app.css and business logic unchanged. */
+body.is-auth .auth-shell{max-width:1220px;padding-top:clamp(24px,3vw,48px);padding-bottom:clamp(32px,4vw,56px)}
+body.is-auth .auth-split{grid-template-columns:minmax(0,.94fr) minmax(0,1fr);min-height:610px;border-radius:16px;box-shadow:0 16px 35px rgba(17,47,35,.055);background:var(--surface)}
+body.is-auth .auth-split--register{min-height:720px}
+body.is-auth .auth-story--editorial{padding:clamp(28px,3.8vw,48px);background:#214e40}
+body.is-auth .auth-story-art{filter:none;object-fit:cover;object-position:center}
+body.is-auth .auth-story::after{background:linear-gradient(180deg,rgba(7,36,27,.45),transparent 34%,rgba(7,36,27,.12) 55%,rgba(5,32,23,.75))}
+body.is-auth .auth-story-brand{font-size:1.45rem}
+body.is-auth .auth-story-index{letter-spacing:.09em;font-size:.69rem;font-weight:700}
+body.is-auth .auth-story-content{padding-bottom:25px}
+body.is-auth .auth-story-content h2{font-size:clamp(2rem,3.25vw,3.1rem);line-height:1.15;letter-spacing:-.025em}
+body.is-auth .auth-story-content p{font-size:.94rem;max-width:none}
+body.is-auth .auth-story-note{font-size:.7rem}
+body.is-auth .auth-main{padding:clamp(24px,4vw,55px)}
+body.is-auth .auth-card{max-width:460px}
+body.is-auth .auth-card--register{max-width:510px}
+body.is-auth .auth-back-button{display:inline-flex;align-items:center;gap:8px;width:fit-content;min-height:44px;margin-bottom:23px;padding:9px 14px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-weight:600;font-size:.86rem;text-decoration:none;transition:background .18s ease,border-color .18s ease}
+body.is-auth .auth-back-button:hover{background:var(--soft);border-color:var(--muted)}
+body.is-auth .auth-back-button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+body.is-auth .auth-context{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+body.is-auth .auth-card h1{font-size:clamp(2.05rem,3.5vw,2.9rem);letter-spacing:-.022em}
+body.is-auth .auth-description{max-width:46ch;margin-bottom:23px}
+body.is-auth .auth-form{gap:15px}
+body.is-auth .auth-field input:not([type=hidden]){min-height:48px;background:var(--surface);border:1px solid var(--border);border-radius:8px}
+body.is-auth .auth-field input:not([type=hidden]):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body.is-auth .auth-submit{margin-top:4px}
+body.is-auth .auth-alternative{margin-top:4px}
+body.is-auth .auth-card--register .auth-form{gap:12px}
+body.is-auth .auth-card--register .auth-description{margin-bottom:16px}
+body.is-auth .auth-card--register .auth-back-button{margin-bottom:14px}
+body.is-auth .auth-card--register h1{font-size:clamp(2rem,3vw,2.6rem)}
+@media(max-width:900px){body.is-auth .auth-split{grid-template-columns:minmax(0,.78fr) minmax(0,1fr)}body.is-auth .auth-main{padding:28px}}
+@media(max-width:700px){body.is-auth .auth-shell{padding-top:16px;padding-bottom:28px}body.is-auth .auth-split,body.is-auth .auth-split--register{display:block;min-height:0}body.is-auth .auth-story{display:none}body.is-auth .auth-main{padding:clamp(20px,5vw,28px)}body.is-auth .auth-card,body.is-auth .auth-card--register{max-width:none}body.is-auth .auth-back-button{margin-bottom:15px}body.is-auth .auth-card h1{font-size:clamp(1.95rem,8vw,2.45rem)}}
+@media(max-width:380px){body.is-auth .auth-main{padding:22px 18px}body.is-auth .auth-card h1{font-size:1.93rem}}
+@media(prefers-reduced-motion:reduce){body.is-auth .auth-back-button{transition:none}}

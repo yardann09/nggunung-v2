@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Ilustrasi perlengkapan camping">
+ <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#E1E9DE"/><stop offset="1" stop-color="#B7CBB9"/></linearGradient><linearGradient id="ground"><stop stop-color="#607D65"/><stop offset="1" stop-color="#214639"/></linearGradient></defs>
+ <rect width="800" height="600" fill="url(#sky)"/><path d="M0 337 155 204 291 339 431 161 579 329 713 222 800 302V600H0Z" fill="#B0C5B6"/>
+ <path d="M0 418 180 287 340 420 513 272 711 432 800 354V600H0Z" fill="#87A391"/>
+ <path d="M0 487 165 390 295 465 470 343 650 480 800 396V600H0Z" fill="#567763"/>
+ <rect y="506" width="800" height="94" fill="url(#ground)"/><circle cx="640" cy="135" r="72" fill="#F4E9C4" opacity=".65"/>
+ <g fill="none" stroke="#F6F4EA" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" transform="translate(0,-25) scale(1,.82)"><path d="M155 450 395 137 635 450Z"/><path d="M395 137v313M315 450l80-194 80 194"/><path d="M155 450h480"/></g>
+ <rect x="0" y="553" width="800" height="47" fill="#163C31" opacity=".8"/>
+ </svg>

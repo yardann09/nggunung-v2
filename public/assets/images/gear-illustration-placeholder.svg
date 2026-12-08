@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Ilustrasi sederhana perlengkapan camping, bukan foto produk">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e7ece3"/><stop offset="1" stop-color="#f6f4ea"/></linearGradient></defs>
+<rect width="640" height="420" fill="url(#sky)"/>
+<path fill="#cdd9c7" d="M0 307l151-151 113 128 94-100 172 146 110-65v155H0z"/>
+<path fill="#afc1af" d="M0 346l115-75 108 65 161-126 129 112 127-55v153H0z"/>
+<path d="M145 363 306 173l180 190H145Z" fill="#346352" stroke="#163c31" stroke-width="9" stroke-linejoin="round"/>
+<path d="m306 173-1 190h181Z" fill="#254d3e"/>
+<path d="m306 219 77 144h-151Z" fill="#dca56b"/>
+<path d="M306 219v144m-74 0h151" fill="none" stroke="#163c31" stroke-width="8"/>
+<path d="M36 362c89-26 132-15 216-6 126-15 245-10 352 7" fill="none" stroke="#7e9985" stroke-width="8" stroke-linecap="round"/>
+</svg>

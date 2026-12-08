@@ -1,0 +1,42 @@
+/* Fase 7B-6.9 — Auth only. Keep catalog, workspace and backend untouched. */
+body.is-auth{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body.is-auth > .site-header{flex:none}
+body.is-auth > main#main{flex:1 0 auto;min-width:0;display:flex;flex-direction:column}
+body.is-auth > main#main > .auth-shell{width:100%;flex:1 0 auto}
+body.is-auth > .site-footer{flex:none;margin-top:auto}
+/* Desktop public header: the login route is an outlined navigation action. */
+@media(min-width:701px){
+ body.is-auth .site-header .account-link{min-height:44px;padding:9px 16px;max-width:none;border:1px solid var(--border);border-radius:8px;text-decoration:none;font-weight:600;background:var(--surface);transition:background .18s ease,border-color .18s ease}
+ body.is-auth .site-header .account-link:hover{background:var(--soft);border-color:var(--muted)}
+}
+body.is-auth .site-header .account-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* Alternative form action: real link, styled like secondary button. */
+body.is-auth .auth-alternative{display:grid;gap:10px;margin-top:8px}
+body.is-auth .auth-alternative-label{font-size:.86rem;color:var(--muted);line-height:1.35}
+body.is-auth .auth-secondary-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;width:100%;padding:10px 15px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);text-decoration:none;font-size:.89rem;font-weight:600;transition:background .18s ease,border-color .18s ease}
+body.is-auth .auth-secondary-cta:hover{background:var(--soft);border-color:var(--muted)}
+body.is-auth .auth-secondary-cta:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* Register's taller form receives deliberate breathing room beneath sticky header. */
+@media(min-width:701px){
+ body.is-auth .auth-shell:has(.auth-split--register){padding-top:clamp(36px,4vw,54px);padding-bottom:clamp(32px,4vw,54px)}
+ body.is-auth .auth-split--register .auth-main{padding-block:clamp(32px,3vw,52px)}
+}
+/* Mobile auth pages: the main form already provides login / register navigation.
+   Hide ONLY redundant header Login action, not theme / public Menu. */
+@media(max-width:700px){
+ body.is-auth .site-header .account-link{display:none}
+ body.is-auth .header-inner{gap:8px;flex-wrap:nowrap}
+ body.is-auth .site-header .wordmark{font-size:clamp(1.12rem,5vw,1.32rem);min-width:0}
+ body.is-auth .header-actions{flex:none;gap:7px}
+ body.is-auth .theme-toggle{min-width:44px;min-height:44px}
+ body.is-auth #menu-toggle{min-width:44px;min-height:44px}
+ body.is-auth .auth-shell{padding-top:16px;padding-bottom:28px}
+ body.is-auth .auth-alternative{margin-top:8px}
+}
+@media(max-width:380px){
+ body.is-auth .site-header .wordmark{font-size:1.08rem}
+ body.is-auth .header-inner{padding-inline:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.is-auth .auth-secondary-cta,body.is-auth .site-header .account-link{transition:none}
+}

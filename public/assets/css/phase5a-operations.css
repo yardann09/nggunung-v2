@@ -1,0 +1,40 @@
+/* Fase 5A: Operational Workspace, mengikuti token dari DESIGN.md. */
+.phase5a{max-width:1160px;padding-top:42px;padding-bottom:80px}
+.phase5a-head{margin:24px 0 30px;max-width:74ch}
+.phase5a-head h1{margin:8px 0 12px}
+.phase5a-head p{color:var(--muted)}
+.phase5a-filter{display:flex;flex-wrap:wrap;align-items:end;gap:12px;padding:18px;border:1px solid var(--border);background:var(--surface);border-radius:12px;margin-bottom:16px}
+.phase5a-filter label{flex:1 1 210px}
+.phase5a label:not(.phase5a-check){display:block;font-weight:600;margin:10px 0}
+.phase5a input:not([type=hidden]):not([type=checkbox]),.phase5a select,.phase5a textarea{display:block;width:100%;border:1px solid var(--field);border-radius:7px;background:var(--surface);color:var(--text);padding:11px 12px;min-height:44px;font-weight:400}
+.phase5a textarea{resize:vertical}
+.phase5a-filter .outline,.phase5a-filter .primary{align-self:end}
+.phase5a-hint,.phase5a-note{color:var(--muted);font-size:.91rem;margin:12px 0}
+.phase5a-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+.phase5a-table{border-collapse:collapse;min-width:680px;width:100%;background:var(--surface)}
+.phase5a-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.phase5a-table th,.phase5a-table td{padding:14px 15px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
+.phase5a-table thead{background:var(--soft)}
+.phase5a-code{font-weight:700;overflow-wrap:anywhere;word-break:break-word;letter-spacing:.015em}
+.phase5a-tag{display:inline-block;padding:3px 10px;border:1px solid var(--border);border-radius:6px;font-size:.83rem}
+.phase5a-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 24px}
+.phase5a-summary>div,.phase5a-panel,.phase5a-empty{background:var(--surface);border:1px solid var(--border);padding:20px;border-radius:11px}
+.phase5a-summary small{color:var(--muted);display:block;margin-bottom:6px}
+.phase5a-summary strong{display:block;overflow-wrap:anywhere}
+.phase5a-panel{margin:16px 0 22px}
+.phase5a-panel h2{font-size:clamp(1.25rem,2vw,1.75rem);margin-bottom:10px}
+.phase5a-panel p{color:var(--muted);margin-bottom:14px}
+.phase5a-panel form{max-width:680px;display:grid;gap:12px;margin-top:20px}
+.phase5a-check{display:flex;align-items:flex-start;gap:10px;max-width:70ch}
+.phase5a-check input{width:20px;height:20px;margin-top:3px;flex:0 0 20px;accent-color:var(--accent)}
+.phase5a-success,.phase5a-error,.phase5a-warning{padding:14px 17px;border-radius:8px;margin:20px 0;background:var(--soft);border-left:3px solid var(--primary)}
+.phase5a-error,.phase5a-warning{border-color:var(--danger)}
+.phase5a-allocation{border:1px solid var(--border);border-radius:8px;padding:15px}
+.phase5a-allocation legend{font-weight:700;padding:0 7px}
+.phase5a-events{list-style:none;padding:0;margin:8px 0}
+.phase5a-events li{padding:12px 0;border-bottom:1px solid var(--border);display:flex;gap:12px;flex-wrap:wrap}
+.phase5a-events small{color:var(--muted)}
+.phase5a-empty{text-align:left}
+@media(max-width:760px){.phase5a{padding-top:24px;padding-bottom:44px}.phase5a-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.phase5a-filter>*{flex:1 1 100%}}
+@media(max-width:430px){.phase5a-summary{grid-template-columns:1fr}.phase5a-panel,.phase5a-summary>div{padding:16px}}
+@media(prefers-reduced-motion:reduce){.phase5a *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

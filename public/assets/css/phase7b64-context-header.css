@@ -1,0 +1,53 @@
+/* Fase 7B-6.4 — context-aware header.
+   Desktop workspace: one clearly bounded catalog CTA before theme/account.
+   Public pages: centered navigation with subtle active tab, never duplicate catalog CTA.
+   No changes to booking, roles, auth, routing or JS event semantics. */
+@media (min-width:981px) {
+  body:not(.is-f7w) .site-header .header-inner {
+    display:grid; grid-template-columns:minmax(170px,1fr) auto minmax(190px,1fr);
+    column-gap:clamp(12px,1.4vw,22px); align-items:center;
+  }
+  body:not(.is-f7w) .site-header .wordmark {justify-self:start;min-width:0;}
+  body:not(.is-f7w) .site-header #main-nav {
+    justify-self:center;display:flex;flex-wrap:nowrap;align-items:center;
+    gap:clamp(2px,.45vw,8px);min-width:0;white-space:nowrap;
+  }
+  body:not(.is-f7w) .site-header .header-actions {justify-self:end;flex-wrap:nowrap;margin:0;}
+  body:not(.is-f7w) .site-header #main-nav a {
+    min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+    padding:9px clamp(6px,.65vw,11px);border-radius:8px;
+    color:inherit;font:600 clamp(.76rem,.82vw,.89rem)/1.25 'DM Sans',sans-serif;
+    text-decoration:none;transition:background-color .16s ease,color .16s ease;
+  }
+  body:not(.is-f7w) .site-header #main-nav a:hover {
+    background:rgba(28,86,62,.11);text-decoration:none;
+  }
+  body:not(.is-f7w) .site-header #main-nav a[aria-current='page'] {
+    background:rgba(28,86,62,.12);font-weight:700;text-decoration:none;
+  }
+  body:not(.is-f7w) .site-header #main-nav a:focus-visible {
+    outline:3px solid #bd744c;outline-offset:2px;
+  }
+  body.is-home .site-header #main-nav a:hover,
+  body.is-catalog .site-header #main-nav a:hover,
+  body.is-product .site-header #main-nav a:hover,
+  html[data-theme='dark'] body:not(.is-f7w) .site-header #main-nav a:hover {background:rgba(248,249,236,.12);}
+  body.is-home .site-header #main-nav a[aria-current='page'],
+  body.is-catalog .site-header #main-nav a[aria-current='page'],
+  body.is-product .site-header #main-nav a[aria-current='page'],
+  html[data-theme='dark'] body:not(.is-f7w) .site-header #main-nav a[aria-current='page'] {
+    background:rgba(248,249,236,.18);
+  }
+}
+/* On public pages, role is no reason to introduce an extra catalog CTA. */
+body:not(.is-f7w) .site-header .f7w-public-cta {display:none!important;}
+/* CTA remains a proper outline button in workspace, not a plain navbar link. */
+.is-f7w .site-header .f7w-public-cta {border:1px solid #b8c7bb;background:transparent;}
+.is-f7w .site-header .f7w-public-cta:hover {background:#285343;}
+@media(max-width:980px) {
+  body:not(.is-f7w) .site-header #main-nav a {border-radius:6px;padding:11px 12px;}
+  body:not(.is-f7w) .site-header #main-nav a[aria-current='page'] {font-weight:700;}
+}
+@media(prefers-reduced-motion:reduce) {
+  body:not(.is-f7w) .site-header #main-nav a {transition:none;}
+}

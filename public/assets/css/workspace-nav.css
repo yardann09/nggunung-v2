@@ -1,0 +1,16 @@
+/* Role-aware navigation for Nggunung.id V2 (no backend permission changes). */
+.workspace-role-tag{display:inline-flex;align-items:center;min-height:34px;padding:3px 10px;border:1px solid var(--border);border-radius:7px;background:var(--soft);color:var(--text);font-weight:700;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.workspace-role-tag[data-workspace-role="admin"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.workspace-strip{border-bottom:1px solid var(--border);background:var(--soft)}
+.workspace-strip-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding-block:11px;font-size:.85rem}
+.workspace-strip-inner span{color:var(--muted)}
+.workspace-scope{max-width:62ch;margin-block:10px 16px;color:var(--muted)}
+.workspace-future{margin-top:24px;padding:clamp(18px,3vw,28px);background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.workspace-future h2{font-size:1.4rem;margin:0 0 12px}
+.workspace-future ul{margin:0;padding:0;list-style:none}
+.workspace-future li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--border)}
+.workspace-future li span{color:var(--muted);font-size:.88rem;flex-shrink:0}
+.workspace-role-tag:focus-visible,.workspace-strip a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:980px){.workspace-strip-inner{font-size:.8rem}}
+@media(max-width:700px){.workspace-future li{display:block}.workspace-future li span{display:block;margin-top:4px}.workspace-strip-inner{display:block}.workspace-strip-inner span{display:block}.workspace-role-tag{padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){.workspace-role-tag,.workspace-strip *{transition:none!important;animation:none!important}}

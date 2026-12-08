@@ -1,0 +1,23 @@
+/* Fase 7B-6.7 — public support pages, shared Forest/Cream tokens. */
+.f7p-editorial{max-width:980px;padding-top:clamp(28px,5vw,56px);padding-bottom:clamp(54px,7vw,88px)}
+.f7p-editorial .f7p-back-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:9px 15px;border:1px solid var(--field);border-radius:9px;color:var(--text);background:var(--surface);font:600 .88rem/1.4 'DM Sans',sans-serif;text-decoration:none;transition:background-color .15s ease}
+.f7p-editorial .f7p-back-button:hover{background:var(--soft)}
+.f7p-editorial .f7p-back-button:focus-visible,.f7p-editorial .f7p-guide-cta:focus-visible,.f7p-editorial .f7p-inline-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.f7p-editorial .f7p-page-intro{margin:26px 0 32px}
+.f7p-editorial .f7p-page-intro .eyebrow{margin-bottom:14px}
+.f7p-editorial .f7p-page-intro h1{margin:0 0 12px}
+.f7p-editorial .f7p-page-intro .muted{margin:0;max-width:56ch}
+.f7p-guides-empty{display:grid;grid-template-columns:148px minmax(0,1fr);gap:30px;align-items:center;border:1px solid var(--border);border-radius:14px;padding:clamp(20px,4vw,36px);background:var(--surface)}
+.f7p-guides-symbol{display:grid;place-items:center;width:148px;height:148px;border-radius:12px;background:var(--soft);color:var(--primary)}
+.f7p-guides-symbol svg{width:82px;height:82px;max-width:100%}
+.f7p-guides-empty h2{margin:0 0 10px;font-family:Lora,serif;font-size:clamp(1.25rem,2.5vw,1.65rem);line-height:1.35;color:var(--text)}
+.f7p-guides-empty p{margin:0 0 22px;max-width:52ch;color:var(--muted);line-height:1.65}
+.f7p-guides-empty .f7p-guide-cta{display:inline-flex;gap:12px;max-width:100%;white-space:normal;text-align:center}
+.f7p-editorial .f7p-inline-link{display:inline-flex;align-items:center;min-height:44px;gap:8px;color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){
+ .f7p-editorial{padding-top:24px;padding-bottom:64px}
+ .f7p-guides-empty{grid-template-columns:1fr;gap:20px}
+ .f7p-guides-symbol{width:104px;height:104px}.f7p-guides-symbol svg{width:64px;height:64px}
+ .f7p-guides-empty .f7p-guide-cta{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.f7p-editorial .f7p-back-button{transition:none}}

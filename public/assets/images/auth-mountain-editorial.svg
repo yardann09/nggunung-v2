@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Ilustrasi pegunungan dan tenda saat senja">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#86afa3"/><stop offset=".6" stop-color="#c1d3be"/><stop offset="1" stop-color="#4a7664"/></linearGradient><linearGradient id="val" x2="0" y2="1"><stop stop-color="#245646"/><stop offset="1" stop-color="#0d2c23"/></linearGradient><linearGradient id="tent" x2=".2" y2="1"><stop stop-color="#ead398"/><stop offset="1" stop-color="#ba8d52"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h800v1000H0z"/>
+<circle cx="630" cy="220" r="68" fill="#edf0d4" opacity=".42"/>
+<path d="M0 455 135 299l120 126 210-230 165 171 90-84 80 99v619H0z" fill="#74998b"/>
+<path d="m0 552 162-174 154 138 147-151 197 148 140-121v608H0z" fill="#527e6c"/>
+<path d="M0 655 152 525l133 103 183-182 132 113 94-64 106 88v417H0z" fill="#376957"/>
+<path d="M0 730q130-96 248-40t217-1 335-12v323H0z" fill="url(#val)"/>
+<g opacity=".77" fill="#173e31"><path d="m48 729 47-143 47 143h-29l34 41H44l35-41z"/><path d="m690 690 43-132 43 132h-27l29 37h-91l29-37z"/><path d="m166 750 32-105 32 105h-18l24 31h-75l24-31z"/><path d="m557 729 32-105 32 105h-18l24 31h-75l24-31z"/></g>
+<path d="M0 854q182-77 340 3t460-13v156H0z" fill="#163f30"/>
+<path d="M335 857 525 635l189 222z" fill="url(#tent)" stroke="#d4c08a" stroke-width="5"/>
+<path d="m525 635 1 223 94 0z" fill="#284b3a" opacity=".86"/><path d="m525 635-95 223h190z" fill="none" stroke="#283f30" stroke-width="8"/><path d="M331 859h395" stroke="#dac89a" stroke-width="5"/>
+<path d="M0 920q170-46 330-12 250 40 470-8v100H0z" fill="#0e3127"/>
+<g fill="#39684d" opacity=".7"><ellipse cx="120" cy="946" rx="130" ry="35"/><ellipse cx="700" cy="939" rx="160" ry="41"/></g>
+</svg>

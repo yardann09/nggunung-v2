@@ -1,0 +1,163 @@
+/* Paket final UAS: tambahan kecil di atas token tema yang sudah ada. */
+.f7u .f7u-stack{display:grid;gap:clamp(16px,2.5vw,28px)}
+.f7u .f7u-field-error{color:var(--danger);font-size:.86rem;margin:0}
+.f7u .f7u-field input[aria-invalid="true"]{border-color:var(--danger)}
+.f7u .f7u-optional{font-weight:400;color:var(--muted)}
+.f7u .f7u-form button{min-height:48px;justify-self:start}
+@media (max-width:640px){.f7u .f7u-form button{justify-self:stretch}}
+/* Kontak */
+.contact-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.contact-list li{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:grid;gap:6px;min-width:0}
+.contact-label{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.contact-list a,.contact-value{color:var(--text);font-weight:600;overflow-wrap:anywhere}
+.contact-list a{text-decoration:underline;text-underline-offset:3px;min-height:24px}
+.contact-list a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.contact-demo-note{margin:12px 0 0;font-size:.85rem;color:var(--muted)}
+/* Insiden rusak/hilang untuk penyewa */
+.f7u .incident-card{border-left:4px solid var(--accent)}
+.f7u .incident-row{border-top:1px solid var(--border);padding-top:14px;margin-top:14px}
+.f7u .incident-row h3{margin:0 0 6px}
+.f7u .incident-status{display:inline-block;margin:8px 0 4px;padding:6px 12px;border-radius:999px;font-weight:700;font-size:.88rem;background:var(--soft);color:var(--text)}
+.f7u .incident-status--warn{background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--text);border:1px solid var(--accent)}
+.f7u .incident-status--done{border:1px solid var(--border)}
+.f7u .incident-card > a.outline{margin-top:14px;display:inline-flex;min-height:44px;align-items:center}
+.f7u .incident-badge{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700;border:1px solid var(--accent);color:var(--text);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+/* Audit */
+.audit-filter{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:12px}
+.audit-field{display:grid;gap:6px;min-width:0}
+.audit-field label{font-weight:700;font-size:.86rem}
+.audit-filter select,.audit-filter input{min-height:44px;width:100%}
+.audit-actions{display:flex;gap:12px;align-items:center;min-height:44px}
+@media(max-width:900px){.audit-filter{grid-template-columns:1fr}}
+.audit-role{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.audit-table td.audit-details{font-size:.86rem;color:var(--muted);max-width:420px}
+/* Dashboard: pilihan periode dan grafik pemakaian stok */
+.period-switch{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.period-switch a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:9px;font-weight:700;font-size:.88rem;color:var(--text);text-decoration:none}
+.period-switch a:hover{background:var(--soft)}
+.period-switch a.is-active{background:var(--primary);color:var(--surface)}
+html[data-theme="dark"] .period-switch a.is-active{color:#17251f}
+.period-switch a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.period-caption{display:block;margin:-6px 0 14px}
+.util-chart .util-row{grid-template-columns:minmax(110px,190px) minmax(0,1fr) 44px}
+.util-chart .ops-bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.util-today-title{font-size:1rem;margin:26px 0 10px}
+@media(max-width:600px){.util-chart .util-row{grid-template-columns:minmax(0,1fr) 44px}.util-chart .util-row .ops-bar-label{grid-column:1/-1;white-space:normal}.util-chart .util-row .ops-bar-track{grid-column:1}}
+/* Katalog HP: dua kolom ringkas agar 19+ produk tidak menjadi gulungan sangat panjang */
+@media (max-width:700px){
+  .is-catalog .f7c41-results .f7c-products,.is-catalog .f7c-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .is-catalog .f7c41-results .f7c-card-art,.is-catalog .f7c-card-art{aspect-ratio:1/1}
+  .is-catalog .f7c41-results .f7c-card-body,.is-catalog .f7c-card-body{padding:12px}
+  .is-catalog .f7c-card h4{font-size:1rem;margin-bottom:4px}
+  .is-catalog .f7c-card-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.8rem;line-height:1.4;margin-bottom:8px}
+  .is-catalog .f7c-kind{font-size:.66rem;letter-spacing:.08em}
+  .is-catalog .f7c-price{font-size:1rem}
+  .is-catalog .f7c-status{font-size:.76rem;line-height:1.35}
+  .is-catalog .f7c-card-action{min-height:44px;padding-inline:8px;font-size:.84rem;width:100%;justify-content:center}
+  .is-catalog .f7c-illustration-label{font-size:.6rem;padding:3px 6px;left:6px;bottom:6px}
+}
+@media (max-width:339px){.is-catalog .f7c41-results .f7c-products,.is-catalog .f7c-products{grid-template-columns:1fr}}
+/* Tabel responsif: di HP setiap baris menjadi kartu dengan label kolom */
+@media (max-width:640px){
+  table.rtable,table.rtable tbody,table.rtable tr,table.rtable th,table.rtable td{display:block;width:100%}
+  table.rtable{min-width:0!important}
+  table.rtable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  table.rtable caption{display:block;text-align:left}
+  table.rtable tr{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:0 0 10px;background:var(--surface)}
+  table.rtable th[scope="row"],table.rtable td{border:0!important;padding:4px 0!important;text-align:left}
+  table.rtable th[scope="row"]{font-size:1rem;padding-bottom:6px!important}
+  table.rtable td[data-label]{display:grid;grid-template-columns:minmax(96px,38%) minmax(0,1fr);gap:10px;align-items:start}
+  table.rtable td[data-label]::before{content:attr(data-label);font-size:.78rem;font-weight:700;color:var(--muted)}
+  :is(.ops-table-scroll,.p5c23-table-scroll,.manage-scroll):has(> table.rtable){overflow:visible!important}
+}
+.ops-charts--wide .ops-bar-row{grid-template-columns:96px minmax(0,1fr) 28px}
+.util-chart .util-row{grid-template-columns:minmax(110px,190px) minmax(0,1fr) 52px}
+.ops-bar-fill.ops-w-1{width:1%;min-width:3px}
+.manage-table th.manage-name{background:transparent;white-space:normal;font-size:inherit;font-weight:400}
+/* Ruang kerja: tombol kembali di akhir konten */
+.is-f7w .f7w-page-end{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(28px,4vw,44px);padding-top:20px;border-top:1px solid var(--border)}
+.is-f7w .f7w-column .page-content .f7w-page-end a.f7w-back-button{margin:0}
+/* Footer selalu menempel di dasar layar walau konten pendek */
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body > main,body > .f7w-shell{flex:1 0 auto}
+@media (max-width:980px){body > .f7w-shell{min-height:0}}
+body > .site-footer,body > .f7w-footer{flex-shrink:0}
+/* Beranda desktop: hero memenuhi layar pertama, formulir tanggal penuh di bawahnya (tidak terpotong) */
+@media (min-width:801px){
+  .f7-hero{min-height:max(625px,100vh);min-height:max(625px,100svh)}
+  .f7-date-wrap{margin-top:clamp(32px,4vw,48px)}
+}
+/* Parallax ringan hero Beranda (lihat assets/js/hero-parallax.js) */
+@media (min-width:801px) and (prefers-reduced-motion:no-preference){.f7-hero .hero-art.is-parallax{will-change:transform}}
+
+/* Catatan gambar suasana: satu kalimat di footer, menggantikan label di tiap gambar. */
+.footer-base .footer-media-note{flex-basis:100%;margin:0;font-size:.76rem;line-height:1.55;color:inherit;opacity:.85}
+
+/* ===== Beranda: deretan produk geser manual (tanpa autoplay) ===== */
+.f7-rail-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.f7-rail-controls{display:flex;gap:8px}
+.f7-rail-controls[hidden]{display:none}
+.f7-rail-btn{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+.f7-rail-btn:hover:not(:disabled){border-color:var(--text);background:var(--soft)}
+.f7-rail-btn:disabled{opacity:.38;cursor:default}
+.f7-rail{scroll-padding-inline:3px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*17px)/4);gap:17px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:3px;margin:-3px}
+.f7-rail::-webkit-scrollbar{display:none}
+.f7-rail>.f7-product{scroll-snap-align:start}
+.f7-rail:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:14px}
+@media(max-width:1100px){.f7-rail{grid-auto-columns:calc((100% - 17px)/2.2)}}
+@media(max-width:580px){.f7-rail{grid-auto-columns:84%;gap:12px}.f7-rail-head{width:100%}.f7-rail-head .f7-catalog-cta{flex:1}}
+.f7-product-image{display:block}
+
+/* Zoom halus saat hover (feedback 180 ms, sesuai DESIGN.md bagian 11) */
+.f7-product-image img,.pkg-mosaic img{transition:transform .18s ease}
+.f7-product:hover .f7-product-image img,.f7c-card:hover .pkg-mosaic img{transform:scale(1.04)}
+.f7c-card-art:hover img{transform:scale(1.04)}
+
+/* ===== Kartu paket: mozaik isi paket + ringkasan hemat ===== */
+.pkg-mosaic{position:absolute;inset:0;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:var(--surface);overflow:hidden}
+.pkg-mosaic img{width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;display:block}
+.pkg-mosaic img:first-child{grid-row:1/3}
+.pkg-badge{position:absolute;left:10px;top:10px;padding:5px 9px;border-radius:6px;background:var(--accent);color:#fff;font:700 .7rem/1.2 "DM Sans",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.pkg-more{position:absolute;right:8px;bottom:8px;padding:4px 8px;border-radius:5px;background:rgba(12,42,31,.82);color:#f6f4ea;font:600 .7rem/1.2 "DM Sans",Arial,sans-serif}
+.f7-product.is-package,.f7c-card.is-package{border-color:color-mix(in srgb,var(--accent) 38%,var(--border))}
+.f7-product.is-package .f7-item-kind,.f7c-card.is-package .f7c-kind{color:var(--accent)}
+.pkg-contents{margin:2px 0 0;font-size:.8rem;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pkg-save{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:0 4px;align-self:flex-start;margin:10px 0 0;padding:5px 9px;border-radius:6px;background:var(--soft);color:var(--text);font-size:.76rem;line-height:1.35}
+.pkg-save strong{font-weight:700}
+.pkg-save span{color:var(--muted)}
+.f7c-card .pkg-save{margin:0 0 8px}
+@media(max-width:560px){.is-catalog .pkg-save span{display:none}.is-catalog .pkg-badge{font-size:.6rem;padding:3px 6px;left:6px;top:6px}.is-catalog .pkg-more{font-size:.6rem;right:5px;bottom:5px;padding:3px 5px}}
+@media(prefers-reduced-motion:reduce){.f7-product-image img,.pkg-mosaic img,.f7c-card-art img{transition:none}.f7-product:hover .f7-product-image img,.f7c-card:hover .pkg-mosaic img,.f7c-card-art:hover img{transform:none}}
+
+/* Beranda: aturan lama `.f7-product-image span` (label foto) jangan mengenai bagian mozaik paket */
+.f7-product-image .pkg-mosaic{inset:0;left:0;bottom:0;padding:0;border-radius:0;background:var(--surface);color:inherit;font-size:inherit}
+.f7-product-image .pkg-badge{left:10px;top:10px;bottom:auto;padding:5px 9px;border-radius:6px;background:var(--accent);color:#fff;font-size:.7rem}
+.f7-product-image .pkg-more{left:auto;right:8px;bottom:8px;padding:4px 8px;border-radius:5px;background:rgba(12,42,31,.82);font-size:.7rem}
+
+/* ===== Login & Daftar: foto suasana menggantikan ilustrasi vektor ===== */
+body.is-auth .auth-story-art--photo{filter:saturate(.92)}
+body.is-auth .auth-story-art--tent{object-position:82% 50%}
+body.is-auth .auth-story-art--hiker{object-position:50% 30%}
+body.is-auth .auth-story:has(.auth-story-art--photo)::after{background:linear-gradient(180deg,rgba(12,36,26,.55) 0%,rgba(12,36,26,.08) 30%,rgba(12,36,26,.25) 55%,rgba(12,36,26,.88) 100%)}
+/* HP: panel foto tampil sebagai banner ringkas di atas form (sebelumnya disembunyikan) */
+@media(max-width:700px){
+  body.is-auth .auth-story{display:flex;min-height:190px;padding:18px 20px}
+  body.is-auth .auth-story-content{padding:28px 0 0}
+  body.is-auth .auth-story-content h2{font-size:1.65rem;line-height:1.18}
+  body.is-auth .auth-story-content p{margin-top:6px;font-size:.82rem}
+  body.is-auth .auth-story-top{display:none}
+  body.is-auth .auth-story-art--tent{object-position:70% 55%}
+  body.is-auth .auth-story-art--hiker{object-position:50% 38%}
+}
+
+/* ===== Kotak centang sejajar dengan teksnya (semua form) =====
+   Aturan umum `input{min-height:46px;width:100%}` membuat checkbox setinggi kolom isian,
+   sehingga kotaknya turun di bawah teks. */
+input[type="checkbox"],input[type="radio"]{flex:0 0 auto;width:18px;height:18px;min-height:0;min-width:18px;margin:2px 0 0;padding:0;border-radius:4px;accent-color:var(--primary,#173b2f);cursor:pointer}
+@supports (margin-top:1lh){input[type="checkbox"],input[type="radio"]{margin-top:calc((1lh - 18px) / 2)}}
+label:has(> input[type="checkbox"]),label:has(> input[type="radio"]){display:flex !important;flex-direction:row !important;align-items:flex-start !important;gap:10px !important;cursor:pointer;line-height:1.5}
+label:has(> input[type="checkbox"]:disabled){cursor:not-allowed;opacity:.7}
+
+/* Pesan penolakan di halaman Perawatan */
+.p5c23-message.is-error{border-left-color:var(--danger);background:color-mix(in srgb,var(--danger) 9%,var(--surface));color:var(--text)}
+.p5c23-message.is-error strong{color:var(--danger)}

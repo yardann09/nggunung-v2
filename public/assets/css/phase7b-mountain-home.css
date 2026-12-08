@@ -1,0 +1,266 @@
+/* Fase 7B | Mountain Editorial Beranda.
+   Shared reading grid: hero artwork stays full-bleed, while the header,
+   hero copy, quick links, date form, sections, and footer align to 1280px.
+   The 1280px includes the side gutters; at 1440px this leaves generous
+   balanced margins without stretching copy across the screen. */
+.is-home{--f7-content-max:1280px;--f7-page-gutter:clamp(16px,2.5vw,32px)}
+.is-home .wrap{width:min(100%,var(--f7-content-max));padding-inline:var(--f7-page-gutter)}
+.is-home .site-header{background:rgba(10,35,28,.79);border-bottom:1px solid rgba(246,244,234,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.is-home .site-header.scrolled{background:rgba(14,43,34,.97)}
+.is-home .header-inner{min-height:86px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,2vw,40px);align-items:center}
+.is-home .wordmark{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.f7-brand-mark{width:45px;height:39px;flex:none;color:#e5eadb}
+.f7-brand-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.f7-brand-copy strong{font:600 1.42rem/1.2 Lora,Georgia,serif;letter-spacing:-.025em}
+.f7-brand-copy small{font:500 .66rem/1.35 "DM Sans",Arial,sans-serif;letter-spacing:.005em;color:#dbe6dc;white-space:nowrap}
+.is-home #main-nav{justify-content:center;gap:clamp(13px,1.55vw,29px);min-width:0}
+.is-home #main-nav a{position:relative;white-space:nowrap;font-size:.89rem;font-weight:600;text-decoration:none;color:#f6f4ea;min-height:46px}
+.is-home #main-nav a:after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;background:#d9e6d6;opacity:0;transform:scaleX(.4);transition:opacity 150ms ease,transform 150ms ease}
+.is-home #main-nav a:hover:after,.is-home #main-nav a[aria-current=page]:after{opacity:1;transform:scaleX(1)}
+.is-home .header-actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:nowrap;gap:10px;min-width:max-content}
+.is-home .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 13px;border:1px solid rgba(246,244,234,.56);border-radius:8px;font-size:.82rem;font-weight:600;white-space:nowrap}
+.is-home .theme-toggle:before{content:"◐";font-size:1.17rem;line-height:1;color:#e6ecdb}
+.is-home .account-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid rgba(246,244,234,.8);border-radius:8px;text-decoration:none;font-weight:700}
+.is-home .account-link:hover{background:#f6f4ea;color:#163c31}
+.is-home .header-actions .logout-form .outline{min-height:44px}
+.f7-hero{min-height:625px;margin-top:-87px;padding:162px 0 0;display:flex;flex-direction:column;justify-content:space-between;place-items:unset}
+.f7-hero-picture{position:absolute;inset:0;z-index:-2;display:block;pointer-events:none;overflow:hidden}
+.f7-hero .hero-art{z-index:auto;object-position:center top}
+.f7-hero::after{background:linear-gradient(90deg,rgba(8,32,24,.86) 0%,rgba(14,43,34,.58) 39%,rgba(11,38,31,.06) 80%),linear-gradient(0deg,rgba(7,30,23,.78) 0%,transparent 58%)}
+.f7-hero .hero-inner{width:100%;max-width:var(--f7-content-max);text-align:left;position:relative;z-index:1;align-self:center;margin:0 auto 39px}
+.f7-eyebrow{font-size:.76rem!important;letter-spacing:.2em;font-weight:700;color:#d9e6d6;max-width:none!important;margin:0 0 24px!important}
+.f7-hero .hero-inner h1{max-width:745px;font-size:clamp(3.4rem,5.35vw,5.7rem);line-height:1.1;font-weight:500;letter-spacing:-.048em}
+.f7-hero .hero-inner .f7-hero-lead{max-width:520px;line-height:1.65;margin:22px 0 24px!important;font-size:clamp(1rem,1.32vw,1.13rem)}
+.f7-hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.f7-hero .hero-cta{background:#f6f4ea;color:#163c31;border-color:#f6f4ea;gap:12px;min-height:50px;border-radius:8px}
+.f7-hero .hero-cta:hover{background:#e7ece3}
+.f7-hero-secondary{display:inline-flex;justify-content:center;align-items:center;min-height:50px;padding:12px 18px;color:#f6f4ea;border:1px solid rgba(246,244,234,.7);border-radius:8px;text-decoration:none;font-weight:600}
+.f7-hero-secondary:hover{background:rgba(246,244,234,.12)}
+.f7-hero-guide{position:relative;width:100%;max-width:var(--f7-content-max);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;z-index:1;margin:0 auto 49px}
+.f7-hero-guide a{display:grid;grid-template-columns:46px 1fr;grid-template-rows:auto auto;column-gap:12px;min-height:68px;padding:10px 16px 10px 0;color:#f6f4ea;text-decoration:none;border-right:1px solid rgba(246,244,234,.4)}
+.f7-hero-guide a:last-child{border-right:none;padding-left:16px}
+.f7-hero-guide a:not(:first-child){padding-left:16px}
+.f7-hero-guide .f7-guide-icon{grid-row:1/3;justify-self:center;align-self:center;width:35px;height:35px;stroke:#d7e5d5;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.f7-hero-guide strong{font:600 1.06rem/1.35 Lora,Georgia,serif}
+.f7-hero-guide small{font-size:.8rem;color:#e0e8dd;line-height:1.35}
+.f7-hero-guide a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.f7-image-credit{position:absolute;right:max(16px,calc((100vw - var(--f7-content-max))/2 + 32px));bottom:18px;padding:4px 7px;background:rgba(14,45,35,.65);color:#f6f4ea;font-size:.66rem;border-radius:5px;z-index:1}
+.f7-date-wrap{position:relative;z-index:2;margin-top:-56px}
+.f7-date-wrap .date-section{margin:0;scroll-margin-top:112px;padding:26px 32px 18px;border:1px solid var(--border);background:var(--surface);border-radius:15px;box-shadow:0 18px 30px rgba(22,60,49,.13);display:grid;grid-template-columns:minmax(215px,.8fr) minmax(0,2.2fr);gap:4px 34px;align-items:center}
+.f7-date-wrap .date-section>h2{grid-column:1;grid-row:1;align-self:end;font-size:clamp(1.35rem,1.9vw,1.75rem);margin:0}
+.f7-date-wrap .date-section>p:not(.small){grid-column:1;grid-row:2;align-self:start;font-size:.86rem;line-height:1.45;margin:0}
+.f7-date-wrap .date-form{grid-column:2;grid-row:1/3;align-self:center;border:0;background:transparent;padding:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:9px 13px}
+.f7-date-wrap .date-form .primary{min-height:46px;white-space:nowrap;padding-inline:18px}
+.f7-date-wrap .date-feedback{margin:0;padding-top:1px;border-top:0;font-size:.78rem;line-height:1.4}
+.f7-date-wrap .date-section>.muted.small{grid-column:1/-1;grid-row:3;border-top:1px solid var(--border);margin:12px 0 0;padding-top:12px;font-size:.77rem}
+.f7-content{padding-bottom:86px}
+.f7-content .member-greeting{margin-top:24px}
+.f7-section{margin-top:88px;scroll-margin-top:112px}
+.f7-section-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+.f7-section-heading>div{max-width:650px}
+.f7-section-heading .muted{margin-top:10px}
+.f7-catalog-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:9px 16px;border:1px solid var(--border);border-radius:8px;background:var(--soft);color:var(--text);font-size:.88rem;font-weight:700;text-align:center;text-decoration:none;white-space:normal}
+.f7-catalog-cta:hover{border-color:var(--field);background:var(--surface);text-decoration:none}
+.f7-catalog-cta:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.f7-catalog-cta svg{flex:none}
+.f7-kicker{color:var(--accent);font-size:.77rem;letter-spacing:.14em;font-weight:700;margin-bottom:12px}
+.f7-section h2{font-size:clamp(1.9rem,3.2vw,3.05rem);line-height:1.17;max-width:650px}
+.f7-categories{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}
+.f7-categories a{display:inline-flex;align-items:center;border:1px solid var(--border);padding:8px 13px;border-radius:8px;min-height:44px;text-decoration:none;background:var(--surface);font-size:.85rem;font-weight:600}
+.f7-categories a:hover{border-color:var(--field);background:var(--soft)}
+.f7-product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.f7-product{overflow:hidden;background:var(--surface);border-radius:13px;border:1px solid var(--border);display:flex;flex-direction:column;min-width:0}
+.f7-product-image{position:relative;background:var(--soft);aspect-ratio:4/3;overflow:hidden}
+.f7-product-image img{display:block;width:100%;height:100%;object-fit:cover}
+.f7-product-image span{position:absolute;left:9px;bottom:8px;background:rgba(22,60,49,.88);color:#f6f4ea;padding:4px 7px;border-radius:4px;font-size:.7rem}
+.f7-product-details{padding:17px;display:flex;flex:1;flex-direction:column}
+.f7-item-kind{font-size:.74rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+.f7-product h3{font:600 1.06rem/1.42 Lora,Georgia,serif;min-height:2.2em}
+.f7-product h3 a{text-decoration:none}
+.f7-product h3 a:hover{text-decoration:underline}
+.f7-product-bottom{display:flex;align-items:end;gap:10px;justify-content:space-between;margin-top:auto;padding-top:15px;flex-wrap:wrap}
+.f7-product-bottom strong{font-size:.98rem;white-space:nowrap}
+.f7-product-bottom small{font-size:.74rem;font-weight:400;color:var(--muted)}
+.f7-product-action{font-size:.82rem;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px;font-weight:700;color:var(--accent)}
+.f7-stock-help{font-size:.84rem;color:var(--muted);margin-top:14px}
+.f7-empty-catalog{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:center;background:var(--surface);border:1px solid var(--border);padding:24px;border-radius:14px}
+.f7-empty-catalog img{border-radius:8px}
+.f7-empty-catalog p{margin:6px 0 14px}
+.f7-package{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.75fr);gap:40px;align-items:center;background:var(--soft);border:1px solid var(--border);padding:clamp(24px,5vw,58px);border-radius:15px;position:relative;isolation:isolate;overflow:hidden}
+.f7-package:before{content:"";position:absolute;inset:0 0 0 35%;z-index:-1;background:linear-gradient(90deg,var(--soft) 0%,rgba(231,236,227,.15) 70%),url('../images/mountain-scenery-camping.webp') center 56% / cover no-repeat;opacity:.46}
+html[data-theme=dark] .f7-package:before{opacity:.18}
+.f7-package-caption{position:absolute;right:12px;bottom:8px;font-size:.66rem;color:var(--muted)}
+.f7-package>div>p:not(.f7-kicker){margin:16px 0;max-width:58ch;color:var(--muted)}
+.f7-package-note{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:30px}
+.f7-package-note span{font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.f7-package-note strong{display:block;font:600 1.4rem/1.35 Lora,Georgia,serif;margin-top:11px}
+.f7-package-note p{margin-bottom:0!important}
+.f7-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.f7-steps li{padding:20px 18px;border-top:2px solid var(--border);background:var(--surface);border-radius:0 0 9px 9px}
+.f7-steps li span{font:600 1.6rem/1.2 Lora,Georgia,serif;color:var(--accent)}
+.f7-steps li h3{font-size:.98rem;margin:14px 0 5px}
+.f7-steps li p{font-size:.86rem;color:var(--muted)}
+.f7-article-teaser{background:var(--surface);padding:36px 44px;display:flex;justify-content:space-between;gap:24px;align-items:center;border:1px solid var(--border);border-radius:14px}
+.f7-article-teaser>div{max-width:650px}
+.f7-article-teaser p.muted{margin-top:12px}
+.f7-article-teaser .outline{flex-shrink:0}
+.is-home :is(.hero-cta,.f7-hero-secondary,.f7-hero-guide a):focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:1100px){.f7-hero{min-height:680px}.f7-hero-guide a{grid-template-columns:34px 1fr;column-gap:7px}.f7-hero-guide .f7-guide-icon{width:28px;height:28px}.f7-hero-guide strong{font-size:.94rem}.f7-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.f7-hero{padding-top:140px;min-height:690px}.f7-hero .hero-inner h1{font-size:clamp(2.9rem,9vw,4.7rem)}.f7-hero-guide{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:6px;margin-bottom:40px}.f7-hero-guide a:nth-child(2){border-right:0}.f7-date-wrap{margin-top:18px}.f7-date-wrap .date-form{grid-template-columns:1fr}.f7-package{grid-template-columns:1fr}.f7-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.f7-article-teaser{padding:28px;flex-direction:column;align-items:flex-start}}
+@media(max-width:580px){.f7-hero{min-height:700px;margin-top:-66px;padding-top:136px}.f7-hero .hero-inner{margin-bottom:42px}.f7-hero .hero-inner h1{font-size:clamp(2.5rem,11vw,3.6rem)}.f7-hero .hero-inner .f7-hero-lead{font-size:.91rem;margin:14px 0 20px!important}.f7-eyebrow{font-size:.65rem!important;letter-spacing:.12em;margin-bottom:12px!important}.f7-hero-actions{align-items:stretch}.f7-hero-actions a{font-size:.84rem;padding:10px 12px}.f7-hero-guide{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:25px}.f7-hero-guide a{padding:8px 7px!important;grid-template-columns:30px 1fr;gap:0 6px;min-height:62px}.f7-hero-guide .f7-guide-icon{width:25px;height:25px}.f7-hero-guide strong{font-size:.85rem}.f7-hero-guide small{font-size:.67rem}.f7-image-credit{font-size:.57rem;bottom:7px;right:10px}.f7-section{margin-top:55px}.f7-section-heading{gap:10px}.f7-product-grid{grid-template-columns:1fr}.f7-empty-catalog{grid-template-columns:1fr}.f7-empty-catalog img{max-width:220px}.f7-package{padding:22px}.f7-package:before{inset:30% 0 0 0;opacity:.24}.f7-steps{grid-template-columns:1fr}.f7-article-teaser{padding:24px}.f7-catalog-cta{width:100%}}
+
+/* Navigation adapts to actual reading widths rather than squeezing links. */
+@media (min-width:981px) and (max-width:1240px){
+  .is-home .header-inner{gap:15px}
+  .is-home #main-nav{gap:12px}
+  .is-home #main-nav a{font-size:.81rem}
+  .f7-brand-copy small{display:none}
+}
+@media (max-width:1100px){
+  .f7-date-wrap .date-section{display:block;padding:24px}
+  .f7-date-wrap .date-section>h2{margin-bottom:6px}
+  .f7-date-wrap .date-section>p:not(.small){margin-bottom:15px}
+  .f7-date-wrap .date-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+  .f7-date-wrap .date-section>.muted.small{margin-top:12px}
+}
+@media (max-width:980px){
+  .is-home .header-inner{display:flex;flex-wrap:wrap;gap:8px;min-height:74px;padding-block:10px}
+  .is-home .header-inner .wordmark{flex:1 1 auto}
+  .is-home #main-nav{order:3;width:100%;flex-direction:column;align-items:stretch;gap:0;justify-content:flex-start;padding:0;min-width:0}
+  .is-home #main-nav.open{padding:8px 14px 12px;border:1px solid rgba(246,244,234,.2);border-radius:12px;background:#163c31;box-shadow:0 20px 30px rgba(0,0,0,.18)}
+  .is-home #main-nav a{padding:8px 2px;min-height:46px;font-size:.94rem;border-top-color:rgba(246,244,234,.2)}
+  .is-home #main-nav a:after{display:none}
+  .is-home #main-nav a[aria-current=page]{color:#e2eaca}
+  .is-home .header-actions{gap:7px}
+  .is-home .header-actions #menu-toggle{min-height:44px;padding-inline:12px;border:1px solid rgba(246,244,234,.65);border-radius:8px}
+  .f7-hero{margin-top:-75px;padding-top:170px}
+  .f7-hero .hero-inner{margin-bottom:55px}
+}
+@media (max-width:800px){
+  .f7-date-wrap{margin-top:20px}
+  .f7-date-wrap .date-form{grid-template-columns:minmax(0,1fr)}
+  .f7-hero{min-height:720px;padding-top:150px}
+  .f7-hero-guide{margin-bottom:34px}
+}
+@media (max-width:620px){
+  .f7-brand-mark{width:29px;height:27px}
+  .is-home .wordmark{gap:7px}
+  .f7-brand-copy strong{font-size:1.06rem}
+  .f7-brand-copy small{display:none}
+  .is-home .header-inner{min-height:70px;gap:6px}
+  .is-home .header-inner .wordmark{flex:0 1 auto}
+  .is-home .header-actions{gap:5px}
+  .is-home .theme-toggle{font-size:0;min-width:40px;width:40px;padding:0}
+  .is-home .theme-toggle:before{font-size:1.25rem}
+  .is-home .account-link{padding:8px 9px;font-size:.83rem}
+  .is-home .header-actions #menu-toggle{padding-inline:8px;font-size:.82rem}
+  .f7-hero{min-height:685px;margin-top:-71px;padding-top:150px}
+  .f7-hero .hero-inner{margin-bottom:38px}
+  .f7-hero .hero-inner h1{font-size:clamp(2.65rem,10.7vw,3.4rem)}
+  .f7-image-credit{top:92px}
+  .f7-date-wrap .date-section{padding:21px 18px 17px}
+}
+@media(max-width:720px){
+  .f7-hero .hero-art{object-position:58% 48%}
+  .f7-hero::after{background:linear-gradient(180deg,rgba(8,32,24,.70) 0%,rgba(8,32,24,.53) 36%,rgba(8,32,24,.16) 58%,rgba(8,32,24,.85) 100%),linear-gradient(90deg,rgba(8,32,24,.55),transparent 80%)}
+  .f7-image-credit{top:auto;bottom:7px;right:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .is-home #main-nav a:after{transition:none}
+}
+
+
+/* Fase 7B-3.1 | Final Hero Composition / Mountain Editorial.
+   Purpose: new photo gives full seated-hiker framing on desktop; typography
+   stays on the dark left. Portrait/mobile keeps the hiker in a separate
+   right-hand photo zone and stacks CTAs for unambiguous reading order. */
+@media (min-width:981px){
+  .f7-hero{min-height:695px;padding-top:166px}
+  .f7-hero .hero-art{object-position:50% 6%}
+  .f7-hero .hero-inner{margin-bottom:32px}
+  .f7-hero-guide{margin-bottom:48px}
+  .f7-hero::after{background:linear-gradient(90deg,rgba(5,29,22,.86) 0%,rgba(10,33,27,.70) 30%,rgba(8,32,25,.14) 75%),linear-gradient(0deg,rgba(7,31,23,.83) 0%,transparent 55%)}
+}
+@media (min-width:721px) and (max-width:980px){
+  .f7-hero .hero-art{object-position:59% 5%}
+}
+@media (max-width:720px){
+  .f7-hero{min-height:745px;padding-top:130px}
+  .f7-hero .hero-art{object-position:61% 0%}
+  .f7-hero .hero-inner{margin-bottom:42px}
+  .f7-hero .hero-inner h1{line-height:1.08}
+  .f7-hero .hero-inner .f7-hero-lead{max-width:33ch}
+  .f7-hero-guide{row-gap:12px;margin-bottom:28px}
+  .f7-hero-guide a{min-height:67px}
+  .f7-hero::after{background:linear-gradient(180deg,rgba(6,28,22,.80) 0%,rgba(7,31,24,.56) 31%,rgba(7,31,24,.12) 55%,rgba(7,31,24,.90) 100%),linear-gradient(90deg,rgba(6,28,22,.46),transparent 95%)}
+}
+@media (max-width:620px){
+  .f7-hero{min-height:795px}
+  .f7-hero .hero-art{object-position:68% 0%}
+  .f7-hero-actions{flex-direction:column;align-items:flex-start;gap:10px}
+  .f7-hero-actions a{min-width:170px;min-height:46px}
+  .f7-hero-actions .hero-cta{min-width:199px}
+  .f7-hero-guide{margin-bottom:27px}
+}
+@media (max-width:390px){
+  .f7-hero{min-height:815px}
+  .f7-hero .hero-inner .f7-hero-lead{line-height:1.54}
+}
+@media (max-width:360px){
+  .f7-hero{padding-top:124px}
+  .f7-hero-actions{gap:8px}
+  .f7-hero-actions a{font-size:.81rem;padding:10px}
+}
+/* Main section CTA are links styled as buttons; utility text links remain
+   text links. Their real destinations remain the existing PHP routes. */
+.is-home .f7-action-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 16px;border:1px solid var(--border);border-radius:9px;font-size:.88rem;font-weight:700;line-height:1.35;text-decoration:none;text-align:center;white-space:normal;transition:background-color 150ms ease,border-color 150ms ease}
+.is-home .f7-action-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.is-home .f7-action-btn--soft{color:var(--text);background:var(--soft)}
+.is-home .f7-action-btn--soft:hover{background:var(--surface);border-color:var(--field);text-decoration:none}
+.is-home .f7-action-btn--outline{color:var(--text);background:var(--surface);border-color:var(--field)}
+.is-home .f7-action-btn--outline:hover{background:var(--soft);text-decoration:none}
+.is-home .f7-action-btn--solid{color:#f6f4ea;background:#163c31;border-color:#163c31}
+.is-home .f7-action-btn--solid:hover{background:#285441;text-decoration:none}
+.is-home .f7-product-action{color:var(--text);text-decoration:none;font-size:.82rem}
+.is-home .f7-catalog-cta{color:var(--text);background:var(--soft);white-space:normal}
+.is-home .f7-article-teaser .f7-action-btn{flex-shrink:0}
+@media(max-width:580px){
+  .is-home .f7-section-heading>.f7-action-btn,.is-home .f7-article-teaser>.f7-action-btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.is-home .f7-action-btn{transition:none}}
+
+
+/* Fase 7B-3.2 | framing only. Purpose: preserve entire seated figure,
+   restore visual breathing room; backend, layout and controls unchanged.
+   Desktop asset is art-directed for a 2.39:1 viewport, avoiding bottom crop.
+   Mobile image is aligned to the right edge to reveal the complete backpack. */
+@media (min-width: 981px) {
+  .is-home .f7-hero .hero-art { object-position: 50% 45%; }
+}
+@media (min-width: 721px) and (max-width: 980px) {
+  .is-home .f7-hero .hero-art { object-position: 85% 48%; }
+}
+@media (max-width: 720px) {
+  .is-home .f7-hero .hero-art { object-position: 100% 0%; }
+}
+
+
+/* Fase 7B-3.3 | Desktop-only micro adjustment.
+   The transparent header overlaps the hero. Start the photo slightly lower
+   while leaving the hero's height and booking-card layout untouched.
+   Only >=981px; 360-980px keeps the 7B-3.2 composition exactly. */
+@media (min-width: 981px) {
+  .is-home .f7-hero-picture {
+    top: clamp(24px, 2.5vw, 36px);
+  }
+  .is-home .f7-hero .hero-art {
+    object-position: 50% 28%;
+  }
+}
+/* Wider screens have more vertical image overflow: favor the summit
+   without enlarging the hero or changing the text/CTA positions. */
+@media (min-width: 1600px) {
+  .is-home .f7-hero .hero-art {
+    object-position: 50% 18%;
+  }
+}

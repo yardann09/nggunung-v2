@@ -1,0 +1,7 @@
+<div class="wrap page-content manage-page">
+<a class="f7w-back-button" href="<?= e(url('inventaris')) ?>">← Kembali ke inventaris</a>
+<div class="manage-head"><div><p class="eyebrow">OPERASIONAL · KATEGORI</p><h1>Kategori perlengkapan</h1><p class="muted">Kategori tidak aktif disembunyikan dari pilihan filter publik.</p></div><a class="primary" href="<?= e(url('kategori-form')) ?>">Tambah kategori</a></div>
+<?php if(!empty($_SESSION['inventory_flash'])): ?><div class="success-notice" role="status"><?= e($_SESSION['inventory_flash']) ?></div><?php unset($_SESSION['inventory_flash']);endif; ?>
+<?php if(!$categories): ?><section class="empty"><h2>Belum ada kategori</h2><p>Tambahkan kategori nyata, misalnya dari jenis perlengkapan yang tersedia di tempat penyewaan.</p></section>
+<?php else: ?><div class="manage-scroll"><table class="manage-table"><caption>Daftar kategori inventaris</caption><thead><tr><th>Nama</th><th>Status</th><th>Jumlah produk</th><th>Aksi</th></tr></thead><tbody><?php foreach($categories as $c): ?><tr><td><strong><?= e($c['name']) ?></strong><span class="manage-sub"><?= e($c['description']??'') ?></span></td><td><?= (int)$c['is_active']===1?'Aktif':'Nonaktif' ?></td><td><?= e($c['products_count']) ?></td><td><a class="outline" href="<?= e(url('kategori-form',['id'=>(int)$c['id']])) ?>">Ubah</a></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?>
+</div>

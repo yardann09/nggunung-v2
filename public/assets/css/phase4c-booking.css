@@ -1,0 +1,75 @@
+/* Fase 4C | Refined Outdoor, Lora + DM Sans, uses existing theme tokens. */
+.p4c-page{padding-block:clamp(24px,5vw,64px)}
+.p4c-narrow{max-width:940px}
+.p4c-heading{max-width:780px;margin:20px 0 28px}
+.p4c-heading h1{font-family:'Lora',Georgia,serif;font-size:clamp(2rem,4.5vw,3.5rem);margin:.35rem 0 12px}
+.p4c-heading .muted{max-width:65ch}
+.p4c-panel,.p4c-empty,.p4c-booking-row,.p4c-pickup-card{min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:clamp(18px,2.5vw,28px)}
+.p4c-panel h2,.p4c-section-heading h2,.p4c-pickup-card h2,.p4c-action h2{font-family:'Lora',Georgia,serif;font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.25}
+.p4c-form{display:grid;gap:18px;margin-top:20px}
+.p4c-field{display:grid;gap:6px;max-width:560px}
+.p4c-field label{font-weight:600}
+.p4c-field input{min-height:48px;width:100%;background:var(--bg);border:1px solid var(--field);border-radius:9px;padding:11px 13px;color:var(--text)}
+.p4c-field input:focus-visible,.p4c-page a:focus-visible,.p4c-page button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.p4c-submit{min-height:48px;width:min(100%,560px)}
+.p4c-submit:disabled{opacity:.58;cursor:wait}
+.p4c-form-error{border-left:4px solid var(--danger);padding:12px 15px;background:var(--soft);border-radius:5px}
+.p4c-footnote{max-width:65ch;margin-top:20px;color:var(--muted);font-size:.9rem}
+.p4c-inline-nav{display:flex;flex-wrap:wrap;gap:12px 23px;margin:12px 0 25px;align-items:center}
+.p4c-inline-nav a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.p4c-section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:30px 0 14px}
+.p4c-section-heading h2{margin:0}
+.p4c-empty{padding:clamp(22px,4vw,46px)}
+.p4c-empty p{margin-block:10px 22px;color:var(--muted)}
+.p4c-booking-list{display:grid;gap:12px}
+.p4c-booking-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.35fr);gap:24px;align-items:start}
+.p4c-row-code{font-weight:700;letter-spacing:.01em;overflow-wrap:anywhere}
+.p4c-row-main h3{font-family:'Lora',Georgia,serif;font-size:1.5rem;font-weight:600;margin:6px 0 6px}
+.p4c-row-aside{display:grid;justify-items:start;gap:8px}
+.p4c-row-aside strong{font-size:1.1rem}
+.p4c-text-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.p4c-state{display:inline-block;max-width:100%;font-weight:700;font-size:.85rem;line-height:1.35;padding:5px 9px;border-radius:5px;background:var(--soft);border:1px solid var(--border)}
+.p4c-state--cancelled{border-left:3px solid var(--danger)}
+.p4c-state--confirmed,.p4c-state--completed{border-left:3px solid var(--text)}
+.p4c-state--pending,.p4c-state--cancellation_pending{border-left:3px solid var(--accent)}
+.p4c-note{border-left:3px solid var(--accent);background:var(--soft);padding:12px 15px;margin-top:16px;border-radius:4px}
+.p4c-pagination{display:flex;gap:18px;justify-content:space-between;align-items:center;margin:23px 0;flex-wrap:wrap}
+.p4c-pagination a{color:var(--accent);text-decoration:underline}
+.p4c-topline{display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.p4c-topline h2{margin:0}
+.p4c-code-line{display:flex;gap:10px 15px;flex-wrap:wrap;align-items:center;margin:24px 0;min-width:0}
+.p4c-code-line>.muted{width:100%}
+.p4c-code{font-family:'DM Sans',Arial,sans-serif;font-size:clamp(1.2rem,3vw,1.65rem);letter-spacing:.01em;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.p4c-code:focus{outline:2px solid var(--accent);outline-offset:2px}
+.p4c-facts{margin:10px 0}
+.p4c-facts>div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--border)}
+.p4c-facts dt{color:var(--muted)}.p4c-facts dd{margin:0;text-align:right;font-weight:600;max-width:65%}
+.p4c-action{border-left:4px solid var(--text);padding:24px;background:var(--soft);border-radius:8px;margin:20px 0}
+.p4c-action p{max-width:65ch;margin:10px 0 20px}
+.p4c-js-button{min-height:44px}
+.p4c-pickup-card{border-top:5px solid var(--text);padding:clamp(22px,4vw,46px)}
+.p4c-card-header h1{font-family:'Lora',Georgia,serif;font-size:clamp(2rem,4.5vw,2.8rem);margin:10px 0}
+.p4c-demo-warning{font-weight:600;max-width:65ch}
+.p4c-checklist{margin:26px 0;border-top:2px solid var(--text);padding-top:20px}
+.p4c-checklist ul{display:grid;gap:12px;margin-top:16px}
+.p4c-checklist li{display:flex;align-items:flex-start;gap:13px}
+.p4c-check-square{display:block;border:1px solid var(--text);min-width:19px;height:19px;margin-top:4px}
+.p4c-card-footer{margin-top:22px;padding:16px;background:var(--soft);font-size:.9rem}
+@media(max-width:700px){.p4c-booking-row{grid-template-columns:1fr}.p4c-row-aside{justify-items:start}.p4c-facts>div{flex-direction:column;gap:3px}.p4c-facts dd{text-align:left;max-width:100%}}
+@media(max-width:390px){.p4c-panel,.p4c-booking-row,.p4c-pickup-card{padding:16px}.p4c-inline-nav{gap:9px 15px}}
+@media(prefers-reduced-motion:reduce){.p4c-page *{scroll-behavior:auto;transition:none!important}}
+@media print{
+  html,body{background:white!important;color:#111!important}
+  .site-header,.site-footer,.skip-link,.p4c-no-print,.p4c-copy-status,.p4c-js-button{display:none!important}
+  .p4c-page{padding:0!important;max-width:none!important}
+  .p4c-pickup-card{border:1px solid #444;border-top:5px solid #111;break-inside:avoid}
+  .p4c-card-footer{background:white!important}
+}
+.p4c-profile-links{padding-bottom:30px;display:flex;flex-wrap:wrap;gap:12px}
+.p4c-progress{margin-top:24px}
+.p4c-progress h3{font-size:1rem;margin-bottom:12px}
+.p4c-progress ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.p4c-progress li{border-top:3px solid var(--border);padding:9px 4px 0;font-size:.87rem;color:var(--muted);line-height:1.35}
+.p4c-progress .p4c-step-current{border-top-color:var(--accent);color:var(--text);font-weight:700}
+.p4c-progress .p4c-step-past{border-top-color:var(--text);color:var(--text)}
+@media(max-width:500px){.p4c-progress ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}}

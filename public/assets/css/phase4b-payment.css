@@ -1,0 +1,17 @@
+/* Fase 4B: Field-notes status dan satu tindakan primer per status. */
+.phase4b-page .checkout-heading{margin-top:22px}
+.phase4b-status-detail{display:block;font-size:.86rem;color:var(--muted);margin-top:3px}
+.phase4b-action-panel,.phase4b-notice{max-width:780px;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:clamp(18px,3vw,28px);margin-block:18px}
+.phase4b-action-panel{border-left:4px solid var(--accent)}
+.phase4b-action-panel h2{font-family:'Lora',Georgia,serif;font-size:clamp(1.35rem,2.5vw,1.85rem);line-height:1.25;margin:.3rem 0 .75rem}
+.phase4b-action-panel p{max-width:65ch}
+.phase4b-pay-button{min-height:48px;width:100%;max-width:430px;margin-block:12px 4px}
+.phase4b-pay-button:focus-visible,.phase4b-notice a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.phase4b-notice{border-left:4px solid var(--border)}
+.phase4b-success{border-left-color:var(--text)}
+.phase4b-warning{border-left-color:var(--danger)}
+.phase4b-notice p{margin:.6rem 0 0;max-width:65ch}
+.phase4b-notice a{display:inline-block;margin-top:18px}
+@media(max-width:800px){.phase4b-page .checkout-receipt{margin:16px 0}.phase4b-action-panel,.phase4b-notice{margin-block:14px}}
+@media(max-width:390px){.phase4b-action-panel,.phase4b-notice{padding:16px}.phase4b-pay-button{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.phase4b-pay-button{transition:none}}

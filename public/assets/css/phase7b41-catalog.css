@@ -1,0 +1,128 @@
+/* Fase 7B-4.1: Mountain Editorial catalog refinement.
+   Scoped to the public catalog. No stock, product, or pricing data in CSS. */
+.is-catalog .site-header{background:#163c31;color:#f6f4ea;border-bottom:1px solid rgba(246,244,234,.22)}
+.is-catalog .header-inner{max-width:1280px}
+.is-catalog .f7c41-main{max-width:1280px;margin-inline:auto;padding-inline:40px;padding-bottom:90px}
+
+/* A catalog needs a short orientation banner, not another full landing-page hero. */
+.is-catalog .f7c41-banner{min-height:228px}
+.is-catalog .f7c41-banner .f7c-banner-art img{object-position:50% 48%}
+.is-catalog .f7c41-banner::after{background:linear-gradient(90deg,rgba(10,41,32,.95),rgba(10,41,32,.78) 36%,rgba(10,41,32,.2) 83%)}
+.is-catalog .f7c41-banner-content{max-width:1280px;padding:27px 40px 48px}
+.is-catalog .f7c41-banner-content h1{font-size:clamp(2rem,3.3vw,3.2rem);max-width:730px;line-height:1.12;margin:10px 0}
+.is-catalog .f7c41-banner-content>p:last-child{max-width:51ch;line-height:1.55;font-size:.94rem}
+
+/* Keep date-first, but reduce vertical bulk so results can be reached sooner. */
+.is-catalog .f7c41-date-shell{margin-top:-24px}
+.is-catalog .f7c41-date-shell .date-section{display:grid;grid-template-columns:minmax(180px,.58fr) minmax(0,2fr);gap:5px 27px;align-items:center;margin:0;padding:17px 26px 12px;scroll-margin-top:100px;border-radius:14px}
+.is-catalog .f7c41-date-shell .date-section>h2{grid-column:1;grid-row:1;align-self:end;font-size:clamp(1.26rem,1.7vw,1.54rem);margin:0}
+.is-catalog .f7c41-date-shell .date-section>p:not(.small){grid-column:1;grid-row:2;align-self:start;margin:0;font-size:.82rem;line-height:1.4}
+.is-catalog .f7c41-date-shell .date-form{grid-column:2;grid-row:1/3;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:9px 12px;align-items:end;padding:0;border:0;background:transparent}
+.is-catalog .f7c41-date-shell .date-form label{font-size:.82rem;margin-bottom:5px}
+.is-catalog .f7c41-date-shell .date-form input{min-height:44px}
+.is-catalog .f7c41-date-shell .date-form .primary{min-height:44px;padding-inline:18px;white-space:nowrap}
+.is-catalog .f7c41-date-shell .date-feedback{grid-column:1/-1;line-height:1.4;font-size:.76rem;margin:0}
+.is-catalog .f7c41-date-shell .date-section>p.small{grid-column:1/-1;grid-row:3;margin:7px 0 0;padding-top:7px;border-top:1px solid var(--border);font-size:.76rem}
+
+.is-catalog .f7c41-section-head{margin-top:27px;margin-bottom:15px;align-items:end}
+.is-catalog .f7c41-section-head h2{font-size:clamp(1.85rem,2.7vw,2.35rem);line-height:1.2;margin:5px 0 7px}
+.is-catalog .f7c41-section-head .muted{font-size:.9rem;line-height:1.5}
+.is-catalog .f7c41-section-head .f7c-btn{flex-shrink:0}
+
+/* A single workspace combines search, advanced filters, real category chips and results. */
+.is-catalog .f7c41-filters{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:13px 19px 10px;margin-bottom:17px}
+.is-catalog .f7c41-filter-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 12px;align-items:end}
+.is-catalog .f7c41-search-field{min-width:0}
+.is-catalog .f7c41-filter-form label{display:block;font-size:.82rem;line-height:1.35;font-weight:700;margin:0 0 6px}
+.is-catalog .f7c41-search-field input{width:100%;min-height:47px;font-size:.9rem;background:var(--surface)}
+.is-catalog .f7c41-search-button{min-width:100px;min-height:47px;padding-inline:19px}
+.is-catalog .f7c41-advanced{grid-column:1/-1;margin:0;min-width:0}
+.is-catalog .f7c41-advanced-toggle{list-style:none;cursor:pointer;display:inline-flex;gap:9px;align-items:center;min-height:44px;padding:7px 3px;font-size:.84rem;color:var(--text);font-weight:700}
+.is-catalog .f7c41-advanced-toggle::-webkit-details-marker{display:none}
+.is-catalog .f7c41-advanced-toggle span{transition:transform .16s ease;font-size:1.12rem}
+.is-catalog .f7c41-advanced[open] .f7c41-advanced-toggle span{transform:rotate(180deg)}
+.is-catalog .f7c41-advanced-body{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:13px;border-top:1px solid var(--border);padding-top:16px}
+.is-catalog .f7c41-advanced-body>div{min-width:0}
+.is-catalog .f7c41-advanced-body select{width:100%;min-height:44px;font-size:.84rem}
+.is-catalog .f7c41-filter-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:11px}
+.is-catalog .f7c41-filter-actions .f7c-btn{min-width:140px}
+.is-catalog .f7c41-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:13px;border-top:1px solid var(--border)}
+.is-catalog .f7c41-chip-caption{font-size:.78rem;font-weight:700;color:var(--muted);margin-right:6px}
+.is-catalog .f7c41-chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font-size:.82rem;font-weight:600;text-decoration:none;transition:background-color .15s,border-color .15s}
+.is-catalog .f7c41-chip:hover{background:var(--soft);border-color:var(--field);text-decoration:none}
+.is-catalog .f7c41-chip.is-current{background:#163c31;color:#f6f4ea;border-color:#163c31}
+html[data-theme=dark] .is-catalog .f7c41-chip.is-current{background:#e7ece3;border-color:#e7ece3;color:#163c31}
+.is-catalog .f7c41-results{min-width:0}
+.is-catalog .f7c41-results .f7c-products{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.is-catalog .f7c41-results .f7c-card{box-shadow:0 3px 12px rgba(13,42,32,.025)}
+.is-catalog .f7c41-results .f7c-card-body{padding:18px 19px}
+.is-catalog .f7c41-results .f7c-card h4{font-size:1.17rem}
+.is-catalog .f7c41-results .f7c-card-desc{font-size:.85rem}
+.is-catalog .f7c41-results .f7c-card-art{aspect-ratio:5/3}
+.is-catalog .f7c41-results .f7c-results-toolbar{margin-bottom:14px}
+.is-catalog .f7c41-results .f7c-state{min-height:220px}
+.is-catalog .f7c41-results .f7c-state h3{font-size:1.42rem}
+
+/* Readable header and date form on tablets. */
+@media(max-width:1080px){
+  .is-catalog .f7c41-main{padding-inline:32px}
+  .is-catalog .f7c41-banner-content{padding-inline:32px}
+  .is-catalog .f7c41-date-shell .date-section{grid-template-columns:1fr;gap:5px;padding:19px 23px 15px}
+  .is-catalog .f7c41-date-shell .date-section>h2,.is-catalog .f7c41-date-shell .date-section>p:not(.small),.is-catalog .f7c41-date-shell .date-form,.is-catalog .f7c41-date-shell .date-section>p.small{grid-column:1;grid-row:auto}
+  .is-catalog .f7c41-date-shell .date-section>p:not(.small){margin-bottom:10px}
+  .is-catalog .f7c41-advanced-body{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:980px){
+  .is-catalog .header-inner{display:flex;flex-wrap:wrap;gap:8px;min-height:70px;padding-block:10px}
+  .is-catalog .header-inner .wordmark{flex:1 1 auto}
+  .is-catalog #main-nav{order:3;width:100%;flex-direction:column;align-items:stretch;gap:0}
+  .is-catalog #main-nav.open{padding:8px 14px 12px;border:1px solid rgba(246,244,234,.25);border-radius:12px;background:#163c31;box-shadow:0 15px 26px rgba(0,0,0,.19)}
+  .is-catalog #main-nav a{min-height:44px}
+  .is-catalog .header-actions{gap:7px}
+  .is-catalog .header-actions #menu-toggle{min-height:42px;padding-inline:12px;border:1px solid rgba(246,244,234,.62);border-radius:8px}
+}
+@media(max-width:700px){
+  .is-catalog .f7c41-main{padding-inline:20px}
+  .is-catalog .f7c41-banner{min-height:260px}
+  .is-catalog .f7c41-banner-content{padding:28px 20px 46px}
+  .is-catalog .f7c41-banner-content h1{font-size:clamp(1.95rem,7.5vw,2.6rem);line-height:1.14;max-width:18ch}
+  .is-catalog .f7c41-banner-content>p:last-child{font-size:.85rem;line-height:1.55;max-width:34ch}
+  .is-catalog .f7c41-banner .f7c-banner-art img{object-position:54% 40%}
+  .is-catalog .f7c41-banner::after{background:linear-gradient(90deg,rgba(10,41,32,.92),rgba(10,41,32,.55))}
+  .is-catalog .f7c41-date-shell{margin-top:-23px}
+  .is-catalog .f7c41-date-shell .date-section{padding:19px 18px 15px}
+  .is-catalog .f7c41-date-shell .date-form{grid-template-columns:minmax(0,1fr);gap:11px}
+  .is-catalog .f7c41-date-shell .date-form .primary{width:100%}
+  .is-catalog .f7c41-date-shell .date-section>p:not(.small){margin-bottom:8px}
+  .is-catalog .f7c41-section-head{align-items:stretch;gap:14px;margin-top:37px}
+  .is-catalog .f7c41-section-head .f7c-btn{width:100%}
+  .is-catalog .f7c41-filters{padding:15px 15px 13px}
+  .is-catalog .f7c41-filter-form{grid-template-columns:minmax(0,1fr)}
+  .is-catalog .f7c41-search-button{width:100%}
+  .is-catalog .f7c41-advanced-body{grid-template-columns:minmax(0,1fr);gap:12px}
+  .is-catalog .f7c41-filter-actions{flex-direction:column}
+  .is-catalog .f7c41-filter-actions .f7c-btn{width:100%}
+  .is-catalog .f7c41-chip-caption{flex-basis:100%;margin-bottom:1px}
+  .is-catalog .f7c41-chip{min-height:44px}
+  .is-catalog .f7c41-results .f7c-products{grid-template-columns:1fr}
+  .is-catalog .f7c41-results .f7c-card-art{aspect-ratio:5/3}
+  .is-catalog .f7c41-results .f7c-state{grid-template-columns:1fr;gap:11px;padding:22px;min-height:0}
+  .is-catalog .f7c41-results .f7c-state img{max-width:150px}
+  .is-catalog .f7c-art-credit{font-size:.6rem;bottom:6px;right:10px}
+}
+@media(max-width:425px){
+  .is-catalog .header-inner{flex-wrap:nowrap;min-height:63px;gap:7px;padding-inline:16px}
+  .is-catalog .header-inner .wordmark{min-width:0;flex:1 1 auto}
+  .is-catalog .f7-brand-mark{width:27px;height:27px}
+  .is-catalog .f7-brand-copy strong{font-size:.94rem}
+  .is-catalog .header-actions{display:flex;gap:5px;flex:none}
+  .is-catalog .header-actions .theme-toggle{font-size:0;min-height:40px;width:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+  .is-catalog .header-actions .theme-toggle:before{content:'◐';font-size:18px;line-height:1}
+  .is-catalog .header-actions .account-link{display:inline-flex;align-items:center;min-height:40px;padding:7px 8px;border:1px solid rgba(246,244,234,.6);border-radius:7px;color:#f6f4ea;text-decoration:none;font-size:.75rem}
+  .is-catalog #menu-toggle{font-size:.75rem;min-height:40px;padding-inline:8px!important}
+  .is-catalog #main-nav{position:absolute;top:100%;left:16px;right:16px;width:auto}
+  .is-catalog .f7c41-banner-content{padding-inline:19px}
+  .is-catalog .f7c41-main{padding-inline:16px}
+  .is-catalog .f7c41-results .f7c-card-body{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){.is-catalog .f7c41-chip,.is-catalog .f7c41-advanced-toggle span{transition:none}}

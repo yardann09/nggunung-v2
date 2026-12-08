@@ -1,0 +1,116 @@
+/* Nggunung.id V2 / Fase 7B-5.1 — authenticated header correction.
+   Loaded LAST, after the homepage stylesheet. Keep this scoped to the
+   logged-in account/theme controls; never alter hero/booking styles. */
+body.is-home .site-header .header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* account-menu.css intentionally renders an icon-only theme button for
+   logged-in users. The later home.css must not restore visible button text
+   inside the fixed-width control (the original cause of the collision). */
+body.is-home .site-header button.workspace-theme-toggle {
+  box-sizing: border-box;
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  gap: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+  white-space: nowrap;
+  color: transparent;
+}
+body.is-home .site-header button.workspace-theme-toggle::before {
+  content: '\263e';
+  display: block;
+  font: 500 25px/1 Georgia, serif;
+  color: #f6f4ea;
+}
+html[data-theme='dark'] body.is-home .site-header button.workspace-theme-toggle::before {
+  content: '\2600';
+  font: 500 21px/1 Arial, sans-serif;
+}
+
+body.is-home .site-header .workspace-account {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+body.is-home .site-header .workspace-account-trigger {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  max-width: 218px;
+  padding: 5px 10px 5px 7px;
+  border: 1px solid rgba(246,244,234,.55);
+  border-radius: 10px;
+  color: #f6f4ea;
+  background: transparent;
+}
+body.is-home .site-header .workspace-account-trigger .workspace-trigger-meta {
+  min-width: 0;
+  max-width: 132px;
+}
+body.is-home .site-header .workspace-account-trigger .workspace-trigger-meta strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+body.is-home .site-header .workspace-account-popover {
+  color: var(--text);
+  z-index: 100;
+}
+
+/* Reserve room at transitional desktop widths instead of letting nav links
+   squeeze the account name into the theme control. Native details summary
+   retains the full accessible name through its aria-label. */
+@media (min-width: 981px) and (max-width: 1240px) {
+  body.is-home .site-header .workspace-trigger-meta { display: none; }
+  body.is-home .site-header .workspace-account-trigger {
+    max-width: none;
+    min-height: 44px;
+    gap: 5px;
+    padding: 4px 7px;
+  }
+  body.is-home .site-header .workspace-avatar {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+}
+@media (max-width: 780px) {
+  body.is-home .site-header .workspace-account-trigger {
+    max-width: none;
+    min-height: 44px;
+    gap: 5px;
+    padding: 4px 7px;
+  }
+  body.is-home .site-header .workspace-account-trigger .workspace-trigger-meta { display: none; }
+}
+@media (max-width: 620px) {
+  body.is-home .site-header .header-actions { gap: 5px; }
+  /* Account sits immediately left of the mobile menu button. Shift its
+     popover into the viewport, rather than clipping the left edge. */
+  body.is-home .site-header .workspace-account-popover { right: -38px; }
+  body.is-home .site-header button.workspace-theme-toggle {
+    flex-basis: 40px;
+    width: 40px;
+    min-width: 40px;
+    max-width: 40px;
+  }
+}

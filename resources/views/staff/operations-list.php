@@ -1,0 +1,15 @@
+<div class="wrap page-content phase5a" id="operasional">
+  <nav class="f7w-page-actions" aria-label="Navigasi antrean serah-terima">
+    <a class="f7w-back-button" href="<?= e(url($user['role']==='admin'?'admin-dashboard':'staff-dashboard')) ?>">← Dashboard <?= e(ucfirst($user['role'])) ?></a>
+    <a class="outline" href="<?= e(url('pembatalan-antrean')) ?>">Antrean pembatalan</a>
+  </nav>
+  <header class="phase5a-head"><span class="eyebrow">05A / OPERASIONAL</span><h1>Antrean serah-terima</h1><p>Kelola pengambilan dan pengembalian barang dari booking yang benar-benar tercatat. Akses Staff dan Admin.</p></header>
+  <?php if(!empty($flash)): ?><p class="phase5a-success" role="status"><?= e($flash) ?></p><?php endif; ?>
+  <form method="get" action="index.php" class="phase5a-filter"><input type="hidden" name="r" value="operasional"><label for="ops-search">Cari kode / perlengkapan<input id="ops-search" name="q" value="<?= e($filterQ) ?>" maxlength="60"></label><label for="ops-status">Status<select id="ops-status" name="status"><?php foreach(['all'=>'Semua','confirmed'=>'Terkonfirmasi','ongoing'=>'Sedang disewa','cancellation_pending'=>'Pembatalan menunggu','pending'=>'Menunggu pembayaran','completed'=>'Selesai','cancelled'=>'Dibatalkan'] as $value=>$label): ?><option value="<?= e($value) ?>" <?= $filterStatus===$value?'selected':'' ?>><?= e($label) ?></option><?php endforeach; ?></select></label><button class="primary" type="submit">Tampilkan</button><a class="outline" href="<?= e(url('operasional')) ?>">Reset</a></form>
+  <p class="phase5a-hint">Maksimal 60 transaksi ditampilkan. Status dibaca dari database saat halaman dimuat; setiap tindakan diperiksa ulang di server.</p>
+  <?php if(!$rows): ?><section class="phase5a-empty"><h2>Tidak ada booking yang cocok</h2><p>Ubah filter atau periksa transaksi setelah booking dibuat.</p><a href="<?= e(url('operasional')) ?>" class="outline">Lihat semua booking</a></section>
+  <?php else: ?><div class="phase5a-scroll"><table class="phase5a-table"><caption>Daftar booking operasional, diurutkan berdasarkan prioritas dan tanggal mulai</caption><thead><tr><th scope="col">Booking</th><th scope="col">Perlengkapan</th><th scope="col">Periode</th><th scope="col">Status</th><th scope="col">Tindakan</th></tr></thead><tbody>
+  <?php foreach($rows as $b): ?><tr><th scope="row"><span class="phase5a-code"><?= e($b['booking_code']) ?></span></th><td><?= e($b['product_name']) ?> · <?= (int)$b['quantity'] ?> unit</td><td><?= e($b['start_date']) ?> – <?= e($b['end_date']) ?></td><td><span class="phase5a-tag"><?= e(\App\Services\BookingDisplay::status((string)$b['status'])) ?></span></td><td><a class="outline" href="<?= e(url('operasional-detail',['id'=>(int)$b['id']])) ?>">Periksa booking</a></td></tr><?php endforeach; ?>
+  </tbody></table></div><?php endif; ?>
+  <p class="phase5a-note">Pembatalan dan pengembalian dana simulasi diproses melalui Antrean pembatalan. Manajemen akun internal hanya tersedia untuk Admin. Tindakan pada booking tetap diverifikasi server.</p>
+</div>
