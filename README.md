@@ -24,6 +24,10 @@ Dikerjakan secara individu oleh **Yardan Raditya Laksana**.
 
 Akun dibuat oleh `tools/set-demo-accounts.php`. Pembayaran di aplikasi ini hanya **simulasi**; tidak ada uang yang ditransfer.
 
+Web berjalan 24 jam. Hanya tombol Staff **catat pengambilan** dan **terima pengembalian** yang aktif pada jam operasional
+08.00–17.00 WIB. Contoh alur serah-terima lengkap: booking `NGG-20261207-0004` dan `NGG-20261207-0005` (login Staff/Admin).
+Rincian ada di [`docs/DOKUMENTASI.md`](docs/DOKUMENTASI.md#catatan-untuk-penilai).
+
 ## Fitur utama
 
 **Pengunjung dan User**

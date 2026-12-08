@@ -10,6 +10,19 @@ Pengembang: **Yardan Raditya Laksana** (individu) · Versi dokumen: 8 Desember 2
 | Repository Git | https://github.com/yardann09/nggunung-v2 (branch yang dinilai: `main`) |
 | Akun demo | Admin `admin@demo.test` / `Admin#2026` · Staff `staff@demo.test` / `Staff#2026` · User `user@demo.test` / `User#2026` |
 
+### Catatan untuk penilai
+
+- Web berjalan **24 jam**. Hanya dua tindakan Staff, yaitu **catat pengambilan** dan **terima pengembalian**, yang aktif
+  pada **jam operasional 08.00–17.00 WIB** (aturan bisnis, lihat bagian 3.1). Di luar jam itu tombolnya nonaktif dan
+  muncul kembali pukul 08.00 WIB. Zona waktu diatur aplikasi ke `Asia/Jakarta`, jadi tidak bergantung pada lokasi server.
+- Fitur lain tetap bisa dicoba kapan saja: katalog, cek stok, checkout, pembayaran simulasi, pengajuan dan peninjauan
+  pembatalan, perawatan dan penggantian unit, inventaris, kategori, artikel, dashboard Admin, kelola akun, dan audit.
+- **Contoh alur serah-terima lengkap** tersedia pada data live (login Staff atau Admin → *Booking & serah-terima*):
+  - `NGG-20261207-0004` (Tenda Dome 4 Orang): pengambilan → pengembalian normal → selesai.
+  - `NGG-20261207-0005` (Headlamp): pengambilan → pengembalian dengan 1 unit hilang → perawatan → pengganti diterima →
+    perawatan selesai. Jejaknya juga terlihat di *Perawatan alat* dan *Catatan tindakan petugas* (Admin).
+- Pembayaran hanya **simulasi**; tidak ada uang yang ditransfer atau ditagih.
+
 ---
 
 ## Daftar isi
@@ -83,10 +96,12 @@ Riwayat pengerjaan per fase (Fase 2 sampai 7B-6.16) tercatat di `docs/riwayat-fa
 
 ### 3.2 Alur end-to-end
 
+**(a) Pemesanan dan pembayaran**
+
 ```mermaid
 flowchart TD
     A([Pengunjung membuka Beranda/Katalog]) --> B[Pilih tanggal mulai dan selesai]
-    B --> C[Sistem menghitung stok tersedia untuk seluruh rentang]
+    B --> C[Sistem menghitung stok tersedia<br/>untuk seluruh rentang]
     C --> D{Stok cukup?}
     D -- Tidak --> B
     D -- Ya --> E{Sudah login?}
@@ -94,22 +109,29 @@ flowchart TD
     E -- Sudah --> G[Checkout: isi kontak]
     G --> H[[Transaksi DB: kunci inventaris, validasi ulang stok,<br/>buat booking pending + alokasi + kode NGG-YYYYMMDD-####]]
     H --> I{Bayar simulasi<br/>dalam 30 menit?}
-    I -- Tidak --> J[Booking cancelled, stok kembali]
-    I -- Ya --> K[Booking confirmed · paid]
-    K --> L{User mengajukan pembatalan?}
+    I -- Tidak --> J([Booking cancelled, stok kembali])
+    I -- Ya --> K([Booking confirmed · paid])
+```
+
+**(b) Pembatalan, serah-terima, dan perawatan**
+
+```mermaid
+flowchart TD
+    K([Booking confirmed · paid]) --> L{User mengajukan pembatalan?}
     L -- Ya --> M[cancellation_pending] --> N{Keputusan Staff}
-    N -- Disetujui --> O[cancelled · refunded, stok dilepas]
+    N -- Disetujui --> O([cancelled · refunded, stok dilepas])
     N -- Ditolak --> K
     L -- Tidak --> P[Hari H, 08.00–17.00 WIB:<br/>Staff mencatat pengambilan]
     P --> Q[Booking ongoing]
     Q --> R[Staff menerima pengembalian sekaligus<br/>dan mencatat unit rusak/hilang]
-    R --> S[Booking completed]
+    R --> S([Booking completed])
     R --> T{Ada unit rusak/hilang?}
-    T -- Ya --> U[Perawatan alat dibuka, unit tidak bisa disewa]
+    T -- Tidak --> Y
+    T -- Ya --> U[Perawatan alat dibuka,<br/>unit tidak bisa disewa]
     U --> V{Unit hilang?}
-    V -- Ya --> W[Kewajiban penggantian → pengganti diterima] --> X
-    V -- Tidak --> X[Staff memeriksa kelayakan dan menyelesaikan perawatan]
-    X --> Y([Unit kembali tersedia])
+    V -- Ya --> W[Kewajiban penggantian →<br/>pengganti diterima] --> X
+    V -- Tidak --> X[Staff memeriksa kelayakan<br/>dan menyelesaikan perawatan]
+    X --> Y([Unit tersedia untuk disewa])
 ```
 
 ## 4. Diagram
@@ -118,11 +140,8 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    G((Guest))
-    U((User))
-    S((Staff))
-    A((Admin))
     subgraph Publik
+        direction TB
         UC1[Lihat katalog & detail]
         UC2[Cek stok per tanggal]
         UC3[Baca artikel & aturan sewa]
@@ -130,12 +149,14 @@ flowchart LR
         UC5[Daftar / login]
     end
     subgraph Penyewa
+        direction TB
         UC6[Checkout & pembayaran simulasi]
         UC7[Riwayat sewa & status]
         UC8[Ajukan pembatalan]
         UC9[Ubah profil & kata sandi]
     end
     subgraph Operasional
+        direction TB
         UC10[Catat pengambilan]
         UC11[Terima pengembalian, catat rusak/hilang]
         UC12[Perawatan & penggantian unit]
@@ -143,14 +164,17 @@ flowchart LR
         UC14[Kelola inventaris, paket, kategori, artikel]
     end
     subgraph Manajemen
+        direction TB
         UC15[Dashboard laporan & grafik]
         UC16[Kelola akun User/Staff/Admin]
         UC17[Catatan tindakan petugas]
     end
-    G --- UC1 & UC2 & UC3 & UC4 & UC5
-    U --- UC1 & UC6 & UC7 & UC8 & UC9
-    S --- UC10 & UC11 & UC12 & UC13 & UC14
-    A --- UC10 & UC14 & UC15 & UC16 & UC17
+    G((Guest)) --> Publik
+    U((User)) --> Penyewa
+    U --> Publik
+    S((Staff)) --> Operasional
+    A((Admin)) --> Manajemen
+    A --> Operasional
 ```
 
 ### 4.2 Status booking
