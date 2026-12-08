@@ -3,8 +3,8 @@ use App\Services\BookingDisplay;
 ?>
 <div class="wrap page-content f7u p4c-page p4c-narrow p4c-pickup-page">
   <nav class="p4c-inline-nav p4c-no-print" aria-label="Navigasi kartu">
-    <?php if (is_array($user ?? null) && ($user['role'] ?? '') === 'user'): ?><a href="<?= e(url('riwayat-sewa')) ?>">Riwayat sewa</a><?php endif; ?>
-    <a href="<?= e(url('cek-booking')) ?>">Cek booking</a>
+    <?php if (is_array($user ?? null) && ($user['role'] ?? '') === 'user'): ?><a class="outline" href="<?= e(url('riwayat-sewa')) ?>">Riwayat sewa</a><?php endif; ?>
+    <a class="outline" href="<?= e(url('cek-booking')) ?>">Cek booking</a>
     <button type="button" class="outline p4c-js-button" data-print-booking hidden>Cetak kartu</button>
   </nav>
   <article class="p4c-pickup-card f7u-card" aria-labelledby="pickup-title">
