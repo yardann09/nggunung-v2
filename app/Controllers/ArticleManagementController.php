@@ -29,8 +29,9 @@ final class ArticleManagementController
         try {$rows=ArticleManager::listAll();}
         catch (Throwable $e) {error_log('Article admin list failed: '.$e::class);self::error('Daftar artikel belum dapat dibuka.');return;}
         $flash=is_string($_SESSION['article_flash']??null)?$_SESSION['article_flash']:null;
-        unset($_SESSION['article_flash']);
-        View::render('article-manager',['title'=>'Kelola artikel','page'=>'article-manager','user'=>$user,'rows'=>$rows,'flash'=>$flash],200,'staff');
+        $failure=is_string($_SESSION['article_error']??null)?$_SESSION['article_error']:null;
+        unset($_SESSION['article_flash'],$_SESSION['article_error']);
+        View::render('article-manager',['title'=>'Kelola artikel','page'=>'article-manager','user'=>$user,'rows'=>$rows,'flash'=>$flash,'failure'=>$failure],200,'staff');
     }
     public function form(): void
     {
@@ -67,5 +68,15 @@ final class ArticleManagementController
         try {ArticleManager::archive($id,(int)$user['id']);$_SESSION['article_flash']='Artikel berhasil diarsipkan dan tidak tampil pada katalog publik.';self::redirect();}
         catch (InvalidArgumentException $e) {self::error($e->getMessage(),422);}
         catch (Throwable $e) {error_log('Article archive failed: '.$e::class);self::error('Artikel gagal diarsipkan.');}
+    }
+    public function delete(): void
+    {
+        $user=Guards::requireRole('admin'); Csrf::requireValid();
+        $id=self::id($_POST['id']??null);
+        if (($_POST['confirm_delete']??null)!=='1') {self::error('Centang konfirmasi hapus terlebih dahulu.',422);return;}
+        if ($id===null) {self::error('Artikel tidak ditemukan.',404);return;}
+        try {$title=ArticleManager::delete($id,(int)$user['id']);$_SESSION['article_flash']='Artikel "'.$title.'" dihapus permanen. Jejaknya tetap tercatat di audit aktivitas.';self::redirect();}
+        catch (InvalidArgumentException $e) {$_SESSION['article_error']=$e->getMessage();self::redirect();}
+        catch (Throwable $e) {error_log('Article delete failed: '.$e::class);self::error('Artikel gagal dihapus. Data tidak diubah.');}
     }
 }

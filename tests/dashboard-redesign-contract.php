@@ -40,7 +40,7 @@ $admin = $render('admin', $dashboard, false);
 $check(str_contains($staff, 'Operational') || str_contains($staff, 'Operasional hari ini'), 'Staff fokus pekerjaan harian');
 $check(str_contains($staff, 'Antrean kerja') && str_contains($staff, 'Tidak ada pengajuan menunggu'), 'Staff menampilkan booking dan pembatalan');
 $check(!str_contains($staff, 'Tren penyewaan') && !str_contains($staff, 'Tingkat pemakaian stok'), 'Staff tidak dibebani laporan Admin');
-$check(str_contains($admin, 'Ikhtisar usaha') && str_contains($admin, 'Tren penyewaan'), 'Admin fokus pengawasan dan tren');
+$check(str_contains($admin, 'Dashboard usaha') && str_contains($admin, 'Tren penyewaan'), 'Admin fokus pengawasan dan tren');
 $check(str_contains($admin, 'Tingkat pemakaian stok') && str_contains($admin, 'Buka area Staff'), 'Admin mempunyai alokasi alat dan akses Staff');
 $check(!str_contains($staff, 'Buka area Staff'), 'Staff tidak melihat pintasan Admin');
 $check(str_contains($staff, 'href="#ops-recent-bookings"') && str_contains($staff, 'id="ops-recent-bookings"'), 'Pintasan Staff menuju anchor valid');

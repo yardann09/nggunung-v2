@@ -1,7 +1,7 @@
 <?php /** Dashboard Admin. Semua metrik dan grafik berasal dari model, tidak disisipkan nilai contoh. */ ?>
 <div class="wrap page-content f7w-dashboard ops-dashboard ops-workspace ops-workspace--admin" data-operations-dashboard="admin">
   <header class="f7w-intro">
-    <div class="f7w-intro-copy"><p class="f7w-eyebrow">ADMIN / RINGKASAN USAHA</p><h1>Ikhtisar usaha</h1><p>Pantau aktivitas penyewaan, pembatalan, dan inventaris. Nilai transaksi yang ditampilkan merupakan simulasi, bukan pembayaran riil.</p></div>
+    <div class="f7w-intro-copy"><p class="f7w-eyebrow">ADMIN / RINGKASAN USAHA</p><h1>Dashboard usaha</h1><p>Pantau aktivitas penyewaan, pembatalan, dan inventaris. Nilai transaksi yang ditampilkan merupakan simulasi, bukan pembayaran riil.</p></div>
     <div class="f7w-actions"><a class="f7w-main-action" href="<?= e(url('inventaris')) ?>">Kelola inventaris ↗</a><a class="f7w-secondary-action" href="<?= e(url('pembatalan-antrean')) ?>">Antrean pembatalan</a><a class="f7w-secondary-action" href="<?= e(url('staff-dashboard')) ?>">Buka area Staff</a></div>
   </header>
   <?php if ($dashboardError || $dashboard === null): ?>

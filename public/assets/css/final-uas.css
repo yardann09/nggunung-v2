@@ -161,3 +161,11 @@ label:has(> input[type="checkbox"]:disabled){cursor:not-allowed;opacity:.7}
 /* Pesan penolakan di halaman Perawatan */
 .p5c23-message.is-error{border-left-color:var(--danger);background:color-mix(in srgb,var(--danger) 9%,var(--surface));color:var(--text)}
 .p5c23-message.is-error strong{color:var(--danger)}
+
+/* Tombol hapus permanen (artikel & kategori) */
+.del-form{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 0 6px;vertical-align:middle}
+.del-form label{display:inline-flex !important;align-items:center;gap:6px;font-size:.8rem;font-weight:400;margin:0}
+.danger-outline{font:inherit;font-size:.9rem;cursor:pointer;background:transparent;color:var(--danger);border:1px solid var(--danger);border-radius:8px;padding:10px 16px;min-height:46px}
+.danger-outline:hover{background:color-mix(in srgb,var(--danger) 9%,var(--surface))}
+.danger-outline:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.cat-actions{min-width:220px}

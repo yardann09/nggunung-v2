@@ -61,7 +61,7 @@ $f7Workspace = in_array($group ?? 'public', ['staff', 'admin'], true);
 <link rel="stylesheet" href="assets/css/phase7b69-auth-polish.css?v=7b69-1">
 <?php endif; ?>
 <link rel="stylesheet" href="assets/css/phase7b612-header-contrast.css?v=7b612-1">
-<link rel="stylesheet" href="assets/css/final-uas.css?v=6">
+<link rel="stylesheet" href="assets/css/final-uas.css?v=7">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 </head>
 <body class="<?= in_array(($page ?? ''), ['catalog','product-detail'], true) ? 'is-' . ($page === 'product-detail' ? 'product' : 'catalog') : (($page ?? '')==='home'?'is-home':(in_array(($page ?? ''),['login','register'],true)?'is-auth':'')) ?><?= in_array(($page ?? ''),$f7UserPages,true) ? ' is-f7u' : '' ?><?= $f7Workspace ? ' is-f7w' : '' ?>">

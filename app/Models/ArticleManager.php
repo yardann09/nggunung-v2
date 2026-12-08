@@ -96,4 +96,23 @@ final class ArticleManager
         if ($q->rowCount() !== 1) throw new InvalidArgumentException('Artikel tidak ditemukan atau sudah diarsipkan.');
         if ($actor !== null) StaffAudit::record($db,$actor,'article_archived','article',$id);
     }
+
+    /**
+     * Hapus permanen hanya untuk artikel draf/arsip. Artikel terbit harus diarsipkan dulu
+     * agar tidak ada halaman publik yang hilang tiba-tiba. Tabel articles tidak dirujuk
+     * tabel lain, jadi penghapusan tidak merusak data booking; jejaknya disimpan di audit.
+     */
+    public static function delete(int $id, int $actor): string
+    {
+        $db=Database::connection();$db->beginTransaction();
+        try {
+            $q=$db->prepare('SELECT id,title,slug,status FROM articles WHERE id=? FOR UPDATE');$q->execute([$id]);$row=$q->fetch(PDO::FETCH_ASSOC);
+            if (!$row) throw new InvalidArgumentException('Artikel tidak ditemukan atau sudah dihapus.');
+            if ($row['status']==='published') throw new InvalidArgumentException('Artikel yang sedang terbit tidak dapat dihapus. Arsipkan terlebih dahulu.');
+            $q=$db->prepare("DELETE FROM articles WHERE id=? AND status<>'published'");$q->execute([$id]);
+            if ($q->rowCount()!==1) throw new InvalidArgumentException('Artikel gagal dihapus karena datanya berubah. Muat ulang halaman.');
+            StaffAudit::record($db,$actor,'article_deleted','article',$id,['judul'=>$row['title'],'slug'=>$row['slug'],'status_terakhir'=>$row['status']]);
+            $db->commit();return (string)$row['title'];
+        } catch (\Throwable $e) { if ($db->inTransaction()) $db->rollBack(); throw $e; }
+    }
 }

@@ -24,7 +24,7 @@ $view=(string)file_get_contents($root.'/resources/views/staff/article-manager.ph
 $editor=(string)file_get_contents($root.'/resources/views/staff/article-editor.php');
 $model=(string)file_get_contents($root.'/app/Models/ArticleManager.php');
 check5c(substr_count($ctl,"Guards::requireRole('staff','admin')")===1,'Role guard Staff/Admin pada controller');
-check5c(substr_count($ctl,'Csrf::requireValid()')===2,'Kedua POST wajib CSRF');
+check5c(substr_count($ctl,'Csrf::requireValid()')===3,'Ketiga POST (simpan, arsip, hapus) wajib CSRF');
 check5c(str_contains($ctl,"'confirm_archive'")&&str_contains($view,'confirm_archive'),'Konfirmasi arsip divalidasi server');
 check5c(str_contains($model,'beginTransaction()')&&str_contains($model,'rollBack()'),'Simpan artikel atomik');
 check5c(str_contains($model,"status='archived'")&&str_contains($model,'published_at=NULL'),'Arsip tidak dihapus permanen dan tidak tampil publik');

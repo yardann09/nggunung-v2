@@ -16,7 +16,7 @@ final class StaffAudit
     public const ACTIONS = [
         'staff_created','admin_created','account_role_changed','account_disabled','account_enabled',
         'maintenance_started','maintenance_resolved','replacement_requested','replacement_received','replacement_cancelled',
-        'article_created','article_updated','article_archived','category_created','category_updated',
+        'article_created','article_updated','article_archived','article_deleted','category_created','category_updated','category_deleted',
         'product_created','product_updated',
     ];
     public const SOURCES = ['' => 'Semua tindakan', 'ops' => 'Operasional booking', 'stock' => 'Stok & perawatan', 'admin' => 'Akun, katalog & artikel'];
@@ -86,8 +86,8 @@ final class StaffAudit
         'account_role_changed' => 'Mengubah peran akun', 'account_disabled' => 'Menonaktifkan akun', 'account_enabled' => 'Mengaktifkan akun',
         'maintenance_started' => 'Memulai perawatan', 'maintenance_resolved' => 'Menyelesaikan perawatan',
         'replacement_requested' => 'Menetapkan kewajiban penggantian', 'replacement_received' => 'Menerima barang pengganti', 'replacement_cancelled' => 'Membatalkan kewajiban penggantian',
-        'article_created' => 'Membuat artikel', 'article_updated' => 'Mengubah artikel', 'article_archived' => 'Mengarsipkan artikel',
-        'category_created' => 'Membuat kategori', 'category_updated' => 'Mengubah kategori',
+        'article_created' => 'Membuat artikel', 'article_updated' => 'Mengubah artikel', 'article_archived' => 'Mengarsipkan artikel', 'article_deleted' => 'Menghapus artikel permanen',
+        'category_created' => 'Membuat kategori', 'category_updated' => 'Mengubah kategori', 'category_deleted' => 'Menghapus kategori',
         'product_created' => 'Menambah perlengkapan', 'product_updated' => 'Mengubah perlengkapan',
         'equipment_picked_up' => 'Mencatat pengambilan alat', 'equipment_returned' => 'Menerima pengembalian alat',
         'special_return_appointment' => 'Mencatat janji pengembalian', 'cancellation_approved' => 'Menyetujui pembatalan',

@@ -47,6 +47,14 @@ final class InventoryAdminController
         catch(InvalidArgumentException $e) {View::render('category-form',['title'=>'Periksa kategori','page'=>'categories','user'=>self::staff(),'category'=>$data,'errors'=>[$e->getMessage()]],422,'staff');}
         catch(Throwable $e) {self::failed($e,'Kategori gagal disimpan.','kategori');}
     }
+    public function categoryDelete(): void {
+        $actor=Guards::requireRole('admin');Csrf::requireValid();$id=self::idFromPost();
+        if (($_POST['confirm_delete']??null)!=='1') {$_SESSION['inventory_error']='Centang konfirmasi hapus terlebih dahulu.';self::redirect('kategori');}
+        if ($id===null) {self::notFound();return;}
+        try {$name=Inventory::deleteCategory($id,(int)$actor['id']);$_SESSION['inventory_flash']='Kategori "'.$name.'" dihapus permanen. Jejaknya tetap tercatat di audit aktivitas.';self::redirect('kategori');}
+        catch(InvalidArgumentException $e) {$_SESSION['inventory_error']=$e->getMessage();self::redirect('kategori');}
+        catch(Throwable $e) {self::failed($e,'Kategori belum berhasil dihapus. Data tidak diubah.','kategori');}
+    }
     public function productForm(): void {
         $user=self::staff();$id=self::idFromGet();
         if (query('id')!=='' && $id===null) {self::notFound();return;}

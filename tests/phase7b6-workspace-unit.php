@@ -36,7 +36,7 @@ $check(str_contains($staff,'data-f7w-shell') && str_contains($admin,'data-f7w-sh
 $check(str_contains($staff,'id="f7w-sidebar"') && str_contains($admin,'id="f7w-sidebar"'),'Sidebar bersama kedua role');
 $check(str_contains($staff,'data-workspace-open') && str_contains($staff,'aria-expanded="false"'),'Tombol menu mobile dan ARIA');
 $check(str_contains($staff,'phase7b6-workspace.css') && str_contains($admin,'phase7b6-workspace.js'),'CSS dan JS workspace terhubung');
-$check(str_contains($staff,'Operasional hari ini') && str_contains($admin,'Ikhtisar usaha'),'Dashboard berbeda sesuai peran');
+$check(str_contains($staff,'Operasional hari ini') && str_contains($admin,'Dashboard usaha'),'Dashboard berbeda sesuai peran');
 $check(str_contains($admin,'Tren penyewaan') && !str_contains($staff,'Tren penyewaan'),'Grafik hanya dashboard Admin');
 $check(!str_contains($staff,'akun-kelola') && !str_contains($staff,'audit-aktivitas'),'Staff tidak mendapat menu akun internal');
 $check(str_contains($admin,'akun-kelola') && str_contains($admin,'audit-aktivitas'),'Admin mendapat menu pengelolaan');

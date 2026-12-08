@@ -19,6 +19,26 @@ final class InventoryManager
         if ($id===null) return null;
         $q=Database::connection()->prepare('SELECT * FROM categories WHERE id=?');$q->execute([$id]);return $q->fetch() ?: null;
     }
+    /**
+     * Hapus permanen kategori yang tidak dipakai produk mana pun (termasuk produk arsip).
+     * FK products.category_id memakai ON DELETE RESTRICT, jadi database juga menolak bila masih dipakai.
+     */
+    public static function deleteCategory(int $id, int $actorId): string {
+        $db=Database::connection();$db->beginTransaction();
+        try {
+            $q=$db->prepare('SELECT id,name FROM categories WHERE id=? FOR UPDATE');$q->execute([$id]);$cat=$q->fetch();
+            if (!$cat) throw new InvalidArgumentException('Kategori tidak ditemukan atau sudah dihapus.');
+            $q=$db->prepare('SELECT COUNT(*) FROM products WHERE category_id=?');$q->execute([$id]);$used=(int)$q->fetchColumn();
+            if ($used>0) throw new InvalidArgumentException('Kategori masih dipakai '.$used.' produk (termasuk produk arsip). Pindahkan produk ke kategori lain atau nonaktifkan kategori ini.');
+            $q=$db->prepare('DELETE FROM categories WHERE id=?');$q->execute([$id]);
+            StaffAudit::record($db,$actorId,'category_deleted','category',$id,['nama'=>$cat['name']]);
+            $db->commit();return (string)$cat['name'];
+        } catch (PDOException $e) {
+            if ($db->inTransaction()) $db->rollBack();
+            if ($e->getCode()==='23000') throw new InvalidArgumentException('Kategori masih dipakai produk sehingga tidak dapat dihapus.',0,$e);
+            throw $e;
+        } catch (Throwable $e) { if ($db->inTransaction()) $db->rollBack(); throw $e; }
+    }
     public static function products(): array {
         return Database::connection()->query('SELECT p.*,c.name category_name,i.total_units,i.maintenance_units, (SELECT COUNT(*) FROM package_components pc WHERE pc.package_product_id=p.id) AS component_count FROM products p LEFT JOIN categories c ON c.id=p.category_id LEFT JOIN inventory i ON i.product_id=p.id ORDER BY p.updated_at DESC,p.id DESC')->fetchAll();
     }
