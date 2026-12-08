@@ -27,6 +27,28 @@
     }
   }
 
+  // Chip kategori memakai isi form saat ini (mis. kotak pencarian yang sudah dikosongkan),
+  // bukan nilai pencarian lama yang tertanam di tautan. Tanpa JavaScript, tautan biasa tetap berfungsi.
+  if (filterForm) {
+    document.querySelectorAll('.f7c41-chips a.f7c41-chip').forEach(chip => {
+      chip.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const target = new URL(chip.href, window.location.href);
+        const params = new URLSearchParams();
+        new FormData(filterForm).forEach((value, key) => {
+          if (key === 'category') return;
+          const text = String(value).trim();
+          if (text !== '') params.set(key, text);
+        });
+        params.set('r', 'katalog');
+        const category = target.searchParams.get('category') || '';
+        if (category !== '') params.set('category', category);
+        event.preventDefault();
+        window.location.href = target.pathname + '?' + params.toString();
+      });
+    });
+  }
+
   const featured = document.getElementById('f7p-featured-image');
   document.querySelectorAll('[data-gallery-src]').forEach(button => {
     button.addEventListener('click', () => {

@@ -36,7 +36,7 @@ $f7Workspace = in_array($group ?? 'public', ['staff', 'admin'], true);
 <?php if (in_array(($page ?? ''), ['catalog','product-detail'], true)): ?>
 <link rel="stylesheet" href="assets/css/phase7b4-catalog.css?v=7b4-1">
 <?php if (($page ?? '') === 'catalog'): ?><link rel="stylesheet" href="assets/css/phase7b41-catalog.css?v=7b41-1"><?php endif; ?>
-<script defer src="assets/js/phase7b4-catalog.js?v=7b4-1"></script>
+<script defer src="assets/js/phase7b4-catalog.js?v=7b4-2"></script>
 <?php if (($page ?? '') === 'product-detail'): ?>
 <link rel="stylesheet" href="assets/css/phase7b42-detail.css?v=7b42-1">
 <script defer src="assets/js/phase7b42-detail.js?v=7b42-1"></script>
