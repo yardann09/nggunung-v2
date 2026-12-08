@@ -6,8 +6,8 @@ Pengembang: **Yardan Raditya Laksana** (individu) · Versi dokumen: 8 Desember 2
 
 | | |
 |---|---|
-| URL Web Live | _diisi setelah deploy_ |
-| Repository Git | _diisi setelah repository dibuat_ (branch yang dinilai: `main`) |
+| URL Web Live | http://nggunung.infinityfreeapp.com (otomatis diarahkan ke `/public/`) |
+| Repository Git | https://github.com/yardann09/nggunung-v2 (branch yang dinilai: `main`) |
 | Akun demo | Admin `admin@demo.test` / `Admin#2026` · Staff `staff@demo.test` / `Staff#2026` · User `user@demo.test` / `User#2026` |
 
 ---
@@ -394,7 +394,7 @@ diuji sendiri oleh pengembang.
 
 | Tahap | Alat AI | Bentuk bantuan |
 |---|---|---|
-| Fase 2 – 7B-6.16 (pengembangan) | Agen AI pemrograman yang diarahkan oleh `AGENTS.md` dan panduan gaya `docs/ai/antislop.md` | Membantu menulis kode per fase sesuai `ANALISIS_KEBUTUHAN.md` dan `DESIGN.md`, dengan aturan: tidak membuat data/klaim fiktif dan tidak mengklaim PASS sebelum diuji |
+| Fase 2 – 7B-6.16 (pengembangan) | ChatGPT (OpenAI), diarahkan oleh `AGENTS.md` dan panduan gaya `docs/ai/antislop.md` | Membantu menulis kode per fase sesuai `ANALISIS_KEBUTUHAN.md` dan `DESIGN.md`, dengan aturan: tidak membuat data/klaim fiktif dan tidak mengklaim PASS sebelum diuji |
 | Finalisasi UAS (7–8 Desember 2026) | Claude (Anthropic) | Audit terhadap kriteria UAS, perbaikan bug migrasi MariaDB, fitur yang belum lengkap (profil, kontak, audit gabungan, grafik periode), pengolahan foto produk, smoke test otomatis, persiapan deployment, dan penyusunan dokumentasi |
 
 Batasan yang diterapkan pada AI: foto produk diberi label "foto contoh produk sejenis", kredit foto berlisensi CC
@@ -451,11 +451,22 @@ situs statis, sedangkan aplikasi ini membutuhkan PHP dan MySQL.
 2. **Export** database `nggunung_v2_clean` dari phpMyAdmin lokal (format SQL, tanpa opsi CREATE DATABASE).
 3. **Buat akun hosting** dan database di panel InfinityFree (nama `nggunung_v2`, menjadi `if0_xxxxxxxx_nggunung_v2`).
 4. **Import** file SQL ke database hosting melalui phpMyAdmin InfinityFree.
-5. **Upload** seluruh isi folder proyek (kecuali `.git`, `tests`, file zip) ke folder `htdocs` lewat File Manager/FTP.
-6. **Buat** `htdocs/config/database.local.php` berisi host, nama database, username, dan password dari panel hosting
-   (contoh di `config/database.local.example.php`).
-7. Buka URL hosting. `.htaccess` root mengarahkan alamat utama ke `public/` dan menolak akses folder lain.
-8. **Verifikasi**: login ketiga akun demo, buka katalog, buat booking uji, dan cek halaman Staff/Admin.
+5. **Upload** folder `app`, `config`, `database`, `public`, `resources`, serta `.htaccess` dan `index.html` ke `htdocs`.
+   File Manager InfinityFree tidak bisa mengekstrak zip, jadi zip diekstrak dengan skrip PHP sekali pakai
+   (`ZipArchive`) yang menghapus dirinya sendiri setelah selesai.
+6. **Buat** `htdocs/config/database.local.php` berisi host (`sql103.infinityfree.com`), nama database
+   (`if0_43641038_nggunung_v2`), username, dan password dari panel hosting (contoh di `config/database.local.example.php`).
+7. Buka http://nggunung.infinityfreeapp.com. `.htaccess` root (dengan `index.html` sebagai cadangan) mengarahkan alamat
+   utama ke `public/` dan menolak akses ke folder lain (`app/`, `config/`, `database/`).
+8. **Verifikasi**: login ketiga akun demo, buka katalog, dan cek halaman Staff/Admin.
+
+Kendala yang ditemui saat deploy dan penyelesaiannya:
+
+| Kendala | Penyelesaian |
+|---|---|
+| File export XAMPP (MariaDB 10.4) ditolak server baru karena CHECK pada kolom FK ber-CASCADE | `upgrade-clean-db.php` mengubah tiga FK komponen paket menjadi `RESTRICT` sebelum export |
+| Penjaga database menolak nama berawalan akun hosting | `Database::isAllowedName()` menerima nama berakhiran `_nggunung_v2` |
+| Alamat utama 403 karena pengalih `.htaccess` relatif terhadap path server | Pengalih memakai path folder dari `REQUEST_URI`, ditambah `index.html` cadangan |
 
 ## 12. Keterbatasan dan pengembangan lanjutan
 

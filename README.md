@@ -9,8 +9,8 @@ Dikerjakan secara individu oleh **Yardan Raditya Laksana**.
 
 | | |
 |---|---|
-| URL Web Live | _diisi setelah deploy_ |
-| Branch yang dinilai | `main` |
+| URL Web Live | http://nggunung.infinityfreeapp.com (otomatis diarahkan ke `/public/`) |
+| Repository Git | https://github.com/yardann09/nggunung-v2 (branch yang dinilai: `main`) |
 | Dokumentasi lengkap | [`docs/DOKUMENTASI.md`](docs/DOKUMENTASI.md) (versi PDF: `docs/DOKUMENTASI.pdf`) |
 | Hasil pengujian | [`docs/CATATAN_FINAL_UAS.md`](docs/CATATAN_FINAL_UAS.md), bagian 5 dan 6 |
 

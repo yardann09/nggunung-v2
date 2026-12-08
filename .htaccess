@@ -1,5 +1,8 @@
 Options -Indexes
 RewriteEngine On
-# Alamat root (mis. https://nggunung.infinityfreeapp.com/) diarahkan ke aplikasi di public/
-RewriteRule ^$ public/ [R=302,L]
+# Alamat root (mis. http://nggunung.infinityfreeapp.com/) dan permintaan index bawaan server
+# diarahkan ke aplikasi di public/. %1 = path folder proyek, jadi berlaku di hosting (/)
+# maupun di XAMPP (/NGGUNUNG_V2_FINAL/). Semua folder lain (app, config, database, ...) ditolak.
+RewriteCond %{REQUEST_URI} ^(.*/)(index\.(php|html?))?$
+RewriteRule ^(index\.(php|html?))?$ %1public/ [R=302,L]
 RewriteRule !^public(?:/|$) - [F,L]
